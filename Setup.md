@@ -1,4 +1,3 @@
-# Compiling
 Godex is a Godot Engine cross platform static module; compiled with the engine core to guarantee a better integration and better compiler optimization.
 
 To compile Godot with Godex, you need to copy the Godex module in Godot and compile the engine as usual ⭐.
