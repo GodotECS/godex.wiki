@@ -52,3 +52,5 @@ Play the scene, and voila! Your first ECS cube 😃🤟
 
 # Help & Issue & Support
 Please open an [issue https://github.com/AndreaCatania/godex/issues](https://github.com/AndreaCatania/godex/issues) or join the [Discord Community](https://discord.gg/EFmWpf869q) if you have any issue or suggestions: anything that come to your mind is appreciate and super useful to make this project succeed, please share it!
+
+You can download the created project here: [HelloWorldECS.zip](https://github.com/AndreaCatania/godex/files/5801408/HelloWorldECS.zip)
