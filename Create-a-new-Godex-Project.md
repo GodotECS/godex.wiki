@@ -1,4 +1,3 @@
-# Create a new Godex Project
 Assuming you already have Godex compiled (if not, you can [follow this wiki](https://github.com/AndreaCatania/godex/wiki/Compiling)) let's create a new project.
 
 You can create a new Godex project, like you usually do with Godot. Opening it, you will find something like this:
