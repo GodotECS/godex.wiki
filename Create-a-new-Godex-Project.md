@@ -8,7 +8,9 @@ It's familiar, isn't it? Just notice the new editor tab `WorldECS` on top.
 
 ## Let's add a `WorldECS`.
 
-Godex, being and ECS module, stores its `Component`s and `DataBag`s inside a **World** ([more info ℹ️](https://github.com/SanderMertens/ecs-faq#World)). To add a **World** in your scene, you just have to add the node `WorldECS`: ![Screenshot from 2021-01-12 10-38-42](https://user-images.githubusercontent.com/8342599/104296776-5e744980-54c2-11eb-91d0-c8432e4b4db7.png)
+Godex, being and ECS module, stores its `Component`s and `DataBag`s inside a **World** ([more info ℹ️](https://github.com/SanderMertens/ecs-faq#World)). To add a **World** in your scene, you just have to add the node `WorldECS`:
+
+![Screenshot from 2021-01-12 10-38-42](https://user-images.githubusercontent.com/8342599/104296776-5e744980-54c2-11eb-91d0-c8432e4b4db7.png)
 
 Automatically, that world will be set as active and all the `Component` storages and `DataBag`s will be automatically stored in that world.
 
@@ -36,20 +38,22 @@ Click on the `WorldECS`, it will open the editor where you can create a new pipe
 1. Add a new pipeline.
 2. Rename it.
 3. Set as active pipeline.
+
 ![Screenshot from 2021-01-12 11-15-47](https://user-images.githubusercontent.com/8342599/104301278-bc576000-54c7-11eb-8ac4-70eeb6d377cc.png)
 
 Time to add the `System`s we need. Click on the button **Add System**, and add the systems:
 - `ScenarioManagerSystem`
 - `MeshUpdaterSystem`
 - `MeshTransformUpdaterSystem`
+
 ![Screenshot from 2021-01-12 11-19-08](https://user-images.githubusercontent.com/8342599/104301746-49021e00-54c8-11eb-9d19-1f2ffbf06683.png)
 
 Put a `Camera` and a `Directional Light` on the scene:
-![Screenshot from 2021-01-12 11-25-06](https://user-images.githubusercontent.com/8342599/104302322-eb220600-54c8-11eb-9c8f-5c4fa488a1ce.png)
-Play the scene, and voila! Your first ECS cube 😃🤟
-![Screenshot from 2021-01-12 11-25-19](https://user-images.githubusercontent.com/8342599/104302321-ea896f80-54c8-11eb-84bc-cc298e67b5dc.png)
 
-# Help & Issue & Support
-Please open an [issue https://github.com/AndreaCatania/godex/issues](https://github.com/AndreaCatania/godex/issues) or join the [Discord Community](https://discord.gg/EFmWpf869q) if you have any issue or suggestions: anything that come to your mind is appreciate and super useful to make this project succeed, please share it!
+![Screenshot from 2021-01-12 11-25-06](https://user-images.githubusercontent.com/8342599/104302322-eb220600-54c8-11eb-9c8f-5c4fa488a1ce.png)
+
+Play the scene, and voila! Your first ECS cube 😃🤟
+
+![Screenshot from 2021-01-12 11-25-19](https://user-images.githubusercontent.com/8342599/104302321-ea896f80-54c8-11eb-84bc-cc298e67b5dc.png)
 
 You can download the created project here: [HelloWorldECS.zip](https://github.com/AndreaCatania/godex/files/5801408/HelloWorldECS.zip)
