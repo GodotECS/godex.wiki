@@ -1,4 +1,4 @@
-Assuming you already have Godex compiled (if not, you can [follow this wiki](https://github.com/AndreaCatania/godex/wiki/Compiling)) let's create a new project.
+Assuming you already have Godex compiled (if not, you can [follow this wiki](https://github.com/GodotECS/godex/wiki/Compiling)) let's create a new project.
 
 You can create a new Godex project, like you usually do with Godot. Opening it, you will find something like this:
 ![Screenshot from 2021-01-12 10-32-28](https://user-images.githubusercontent.com/8342599/104296170-9d55cf80-54c1-11eb-8210-23f28860ad11.png)
@@ -56,4 +56,4 @@ Play the scene, and voila! Your first ECS cube 😃🤟
 
 ![Screenshot from 2021-01-12 11-25-19](https://user-images.githubusercontent.com/8342599/104302321-ea896f80-54c8-11eb-84bc-cc298e67b5dc.png)
 
-You can download the created project here: [HelloWorldECS.zip](https://github.com/AndreaCatania/godex/files/5801408/HelloWorldECS.zip)
+You can download the created project here: [HelloWorldECS.zip](https://github.com/GodotECS/godex/files/5801408/HelloWorldECS.zip)
