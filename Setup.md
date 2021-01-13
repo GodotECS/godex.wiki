@@ -20,9 +20,9 @@ git clone https://github.com/godotengine/godot
 Within your _just cloned Godot_ directory, let's add _Godex_ as sub module.
 ```
 cd ./godot
-git submodule add https://github.com/AndreaCatania/godex.git modules/godex
+git submodule add https://github.com/GodotECS/godex.git modules/godex
 ```
-> In alternative you can just download [Godex](https://github.com/AndreaCatania/godex.git) and copy its content into the Godot `modules` directory.
+> In alternative you can just download [Godex](https://github.com/GodotECS/godex.git) and copy its content into the Godot `modules` directory.
 
 
 ### Step 3, Custom iterator patch.
