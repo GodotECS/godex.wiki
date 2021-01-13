@@ -7,4 +7,4 @@ Shortened as ECS, the Entity Component System is an architectural design pattern
 Here, a really useful FAQ that explains more about it: https://github.com/SanderMertens/ecs-faq
 
 ## How to use
-Please check the section [Compiling](https://github.com/AndreaCatania/godex/wiki/Compiling) to know how to compile it. Then you can check page [How to create a Godex project](Create-a-new-Godex-Project) to get start with it.
+Please check the section [Compiling](https://github.com/GodotECS/godex/wiki/Compiling) to know how to compile it. Then you can check page [How to create a Godex project](Create-a-new-Godex-Project) to get start with it.
