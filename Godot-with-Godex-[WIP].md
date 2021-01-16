@@ -25,5 +25,6 @@ At this point the pipeline is setup to process Godot as usual: so `_physics_proc
 > 💡 Now the physics is fully controlled by the systems, so at editor time and without touching a single line of code, is possible to fully customize the process.
 > - If your game needs to process the physics with dynamic delta you can just define the above `System`s on the main pipeline.
 > - If your game doesn’t need the `PhysicsServer`, just by not defining `StepPhysicsServer` it won’t be not processed.
+>
 > So, it’s up to you customize the processing depending on your game needs.
 
