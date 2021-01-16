@@ -18,6 +18,9 @@ To achieve this, some parts of the engine were moved to a `System`:
 To make sure that Godot works like usual you have to follow these steps:
 1. In your main pipeline add the system `PhysicsSystemDispatcher`; This system has the ability to dispatch a sub pipeline with a fixed time step. Define the name of the sub Pipeline, that we will create in the step 2, so write `Physics`.
 2. Create a new pipeline and call it `Physics`, so it matches the name specified on the `PhysicsSystemDispatcher`. The systems in this pipeline are processed with a fixed time, so depending on the **physics frame** settings these systems may be dispatched more times per frame.
+3. On the **Physics** pipeline add the system `CallPhysicsProcess` and `StepPhysicsServer`
+
+At this point the pipeline is setup to process Godot as usual: so `_physics_process` and the `PhysicsServer` are called with a fixed delta, as we would expect, and everything is ready to be used.
 
 WIP
 
