@@ -1,6 +1,15 @@
 This page is a collection of keyword used in **Godex**.
 - [Entity](https://github.com/GodotECS/godex/wiki/Glossary#Entity)
 - [Component](https://github.com/GodotECS/godex/wiki/Glossary#Component)
+- [Tag](https://github.com/GodotECS/godex/wiki/Glossary#Tag)
+- [Databag](https://github.com/GodotECS/godex/wiki/Glossary#Databag)
+- [World](https://github.com/GodotECS/godex/wiki/Glossary#World)
+- [System](https://github.com/GodotECS/godex/wiki/Glossary#System)
+- [Query](https://github.com/GodotECS/godex/wiki/Glossary#Query)
+- [Storage](https://github.com/GodotECS/godex/wiki/Glossary#Storage)
+- [BatchStorage](https://github.com/GodotECS/godex/wiki/Glossary#BatchStorage)
+- [Batch](https://github.com/GodotECS/godex/wiki/Glossary#Batch)
+- [Event](https://github.com/GodotECS/godex/wiki/Glossary#Event)
 
 # Entity
 An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything and it's behaviour is driven by the assigned components.
@@ -30,8 +39,8 @@ Example of some components:
 - `Visible`: Describes the visibility state.
 - `Hit`: Event that notify this `Entity` got hit.
 
-# Tag or TagComponent
-It's a `Component` but without data. It's used to mark and differentiate the `Entities`:
+# Tag 
+Called tag or TagComponent it's a `Component` but without data. It's used to mark and differentiate the `Entities`:
 
 **Example**
 
