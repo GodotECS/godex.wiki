@@ -2,6 +2,7 @@
 - Getting Started 
   - [Setup](https://github.com/GodotECS/godex/wiki/Setup)
   - [Create a new project](https://github.com/GodotECS/godex/wiki/Create-a-new-Godex-Project)
+  - [Godot with Godex](https://github.com/GodotECS/godex/wiki/Godot-with-Godex)
 
 **Support**
 - [Open an issue](https://github.com/GodotECS/godex/issues)
