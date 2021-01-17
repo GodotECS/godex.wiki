@@ -1,5 +1,6 @@
 - [Home](https://github.com/GodotECS/godex/wiki)
-- Getting Started 
+- Getting Started
+  - [Glossary](https://github.com/GodotECS/godex/wiki/Glossary)
   - [Setup](https://github.com/GodotECS/godex/wiki/Setup)
   - [Create a new project](https://github.com/GodotECS/godex/wiki/Create-a-new-Godex-Project)
   - [Godot with Godex](https://github.com/GodotECS/godex/wiki/Godot-with-Godex)
