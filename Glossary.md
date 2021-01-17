@@ -1,4 +1,4 @@
-This page is a collection of keyword used in **Godex**.
+This page is a collection of keywords used in **Godex**.
 - [Entity](https://github.com/GodotECS/godex/wiki/Glossary#Entity)
 - [Component](https://github.com/GodotECS/godex/wiki/Glossary#Component)
 - [Tag](https://github.com/GodotECS/godex/wiki/Glossary#Tag)
@@ -12,7 +12,7 @@ This page is a collection of keyword used in **Godex**.
 - [Event](https://github.com/GodotECS/godex/wiki/Glossary#Event)
 
 # Entity
-An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything and it's behaviour is driven by the assigned components.
+An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything, and it's behaviour is driven by the assigned components.
 
 **Example**
 
@@ -83,10 +83,10 @@ void damage_system(Query<Health, Damage, Without<Immunity>> &p_query){}
 ```
 
 # Storage
-The `Storage` is the memory class used to store the components. There are different type of storages, each with a different set of features.
+The `Storage` is the memory class used to store the components. There are different type of storage, each with a different set of features.
 
 # BatchStorage
-Exactly like the `Storage` but allow to store more entries of the same `Compnent` per `Entity`. For example you can have an `Entity` with more `Damage` component.
+Exactly like the `Storage` but allow to store more entries of the same `Compnent` per `Entity`. For example, you can have an `Entity` with more `Damage` component.
 
 # Batch
 The `Batch` is returned by the `Query` to give access to the `Component`s stored in batches.
