@@ -57,3 +57,5 @@ Play the scene, and voila! Your first ECS cube 😃🤟
 ![Screenshot from 2021-01-12 11-25-19](https://user-images.githubusercontent.com/8342599/104302321-ea896f80-54c8-11eb-84bc-cc298e67b5dc.png)
 
 You can download the created project here: [HelloWorldECS.zip](https://github.com/GodotECS/godex/files/5801408/HelloWorldECS.zip)
+
+⬅️ ➡️ **Godot** and **Godex** can be used at the same time, more details on the next page: https://github.com/GodotECS/godex/wiki/Godot-with-Godex
