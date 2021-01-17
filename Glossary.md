@@ -1,4 +1,6 @@
 This page is a collection of keyword used in **Godex**.
+- [Entity](https://github.com/GodotECS/godex/wiki/Glossary#Entity)
+- [Component](https://github.com/GodotECS/godex/wiki/Glossary#Component)
 
 # Entity
 An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything and it's behaviour is driven by the assigned components.
