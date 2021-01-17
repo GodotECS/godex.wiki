@@ -46,3 +46,5 @@ scons platform=windows
 # Osx
 scons platform=osx
 ```
+
+On the next page you can see how to create a new Godex Project: https://github.com/GodotECS/godex/wiki/Create-a-new-Godex-Project
