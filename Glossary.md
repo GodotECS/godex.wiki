@@ -12,7 +12,7 @@ This page is a collection of keywords used in **Godex**.
 - [Event](https://github.com/GodotECS/godex/wiki/Glossary#Event)
 
 # Entity
-An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything, and it's behaviour is driven by the assigned components.
+An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything, and its behaviour is driven by the assigned components.
 
 **Example**
 
