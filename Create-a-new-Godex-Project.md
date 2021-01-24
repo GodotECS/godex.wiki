@@ -48,7 +48,7 @@ Time to add the `System`s we need. Click on the button **Add System**, and add t
 
 Put a `Camera` and a `Directional Light` on the scene:
 
-![Screenshot from 2021-01-12 11-25-06](https://user-images.githubusercontent.com/8342599/104302322-eb220600-54c8-11eb-9c8f-5c4fa488a1ce.png)
+![Screenshot from 2021-01-24 18-30-34](https://user-images.githubusercontent.com/8342599/105638318-4dd4b380-5e72-11eb-8024-6455bb962aaa.png)
 
 Play the scene, and voila! Your first ECS cube 😃🤟
 
