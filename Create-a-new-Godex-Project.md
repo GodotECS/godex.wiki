@@ -29,8 +29,6 @@ Add two `Component`s to it: The `MeshComponent` and the `TransformComponent`. Yo
 
 > 💡 Make sure to set a `Mesh` (if you want a material: assign it directly on the `Mesh`; right now it's not fully implemented the material override and the UI to create a material is not fully working so create it and then drag and drop [It will be fixed soon 🤞]).
 
-> 💡 No gizmo yet, but don't worry the mesh is there.
-
 ## Compose the pipeline.
 If you try to play the scene, you will have a black screen: not only because the camera is missing but also because there are not systems in the `WorldECS`, so nothing is running. Let's fix it.
 
