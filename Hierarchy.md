@@ -80,10 +80,9 @@ Entity                Velocity(0,  1,   0)
 You can download the example project here: ⬇️ [HierarchyExample.zip](https://github.com/GodotECS/godex/files/5939138/HierarchyExample.zip)
 
 # Deepening
-The parenting mechanism is a really useful tool, and while it's totally fine use it, thanks to ECS there are more optimal ways.
-There are cases, where use the parenting make more sense, for example Level composition, UI, and all the cases when the setup is too complex, or it's static, or there are few unique entities.
+The parenting mechanism is a really useful tool especially if you need to compose a level, a UI, or you have to build a complex hierarchy set-up, the aggregation is static, or there are few unique entities.
 
-The key concept of ECS is the data transformation, where the data travels from one system to the other, and each system modify the given data. Like in an assembly line, it's possible to build the hierarchy on the `System`, rather than the `Entity`.
+While it's totally fine use it, thanks to ECS there are more optimal ways. The key concept of ECS is the data transformation, where the data travels from one system to the other, and each system modify the given data. Like in an assembly line, it's possible to build the hierarchy on the `System`, rather than the `Entity`.
 
 Let's say yours is a cooking game, and so your kitchen has many ovens.
 Following the Object-Oriented approach, you would put the food contained by each oven as the child of the oven object. So, you would have a function, that each frame, rises the temperature of the oven. The temperature is spread to the (child) food; and so it's established when the food is cooked or burned.
