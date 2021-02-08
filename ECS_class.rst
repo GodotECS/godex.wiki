@@ -9,7 +9,7 @@
 ECS
 ===
 
-Scripting API: Please edit XML with descriptions.
+Singleton to access Godex utilities.
 
 Methods
 -------
