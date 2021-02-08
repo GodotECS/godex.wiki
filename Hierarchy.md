@@ -72,7 +72,7 @@ func _for_each(frame_time, transform, velocity):
 ```
 This `System` is reading the info from the `Velocity.gd` component, so it rotates the local transform accordingly. The `Entity` setup does all the rest, so I've the following hierarchy:
 ```
-Entity                Velocity(1,  0,   0)
+Entity                Velocity(0,  1,   0)
  |- Entity 2          Velocity(0, -3,   0)
      |- Entity 3      Velocity(1,  0,   0)
          |- Entity 4  Velocity(0,  0,  -5)
