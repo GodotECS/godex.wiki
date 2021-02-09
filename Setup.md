@@ -31,7 +31,7 @@ To guarantee a low level integration, is necessary to add a custom iterator in G
 This feature is not yet available in Godot, you can introduce it in you local branch by applying the following git patch:
 ```
 # Within the godot directory
-git apply modules/godex/patches/add_custom_iterator.patch
+git apply modules/godex/patches/add_custom_iterator.patch --reject --whitespace=fix --ignore-space-change --ignore-whitespace
 ```
 
 ### Step 4, Godot compilation.
