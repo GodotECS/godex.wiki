@@ -7,6 +7,7 @@
 - [Concepts](https://github.com/GodotECS/godex/wiki/Concepts)
   - [Why Entity2D and Entity3D](https://github.com/GodotECS/godex/wiki/Why-Entity2D-and-Entity3D)
   - [Hierarchy](https://github.com/GodotECS/godex/wiki/Hierarchy)
+  - [Query](https://github.com/GodotECS/godex/wiki/Query)
 - Classes
   - [Component](https://github.com/GodotECS/godex/wiki/class_Component)
   - [DynamicQuery](https://github.com/GodotECS/godex/wiki/class_DynamicQuery)
