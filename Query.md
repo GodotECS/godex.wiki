@@ -96,30 +96,44 @@ Query<Piece, Black, Without<Alive>> query;
 ```
 
 #### Maybe
-Is a filter that doesn't put any requirements, it returns the `Component` if assigned or `null`.
-Let's get the _Knights_ and evaluate during the query if they are dead or not:
+This filter is a crossover between **With** and **Without**: If the specified component is assigned it's returned, otherwise `null`. It's useful when it's necessary to fetch a set of entities but in addition to it, you want to fetch a component that _maybe_ missing. For example, let's say we want to take all the alive **Pawns** in the match, and we want to know if it's _white_.
+
 ```GDscript
 func _prepare():
-	with_component(ECS.Piece, IMMUTABLE)
-	with_component(ECS.Knight, IMMUTABLE)
-	maybe_component(ECS.Alive, IMMUTABLE)
+	with_component(ECS.Pawn, IMMUTABLE)
+	with_component(ECS.Alive, IMMUTABLE)
+	maybe_component(ECS.White, IMMUTABLE)
 ```
 ```c++
-Query<Piece, Knight, Maybe<Alive>> query;
+Query<Pawn, Alive, Maybe<White>> query;
+``` 
+The above queries returns the alive Pawns, and the component `White` can be null if not assigned, thanks to the **maybe** filter.
+```
+[Pawn][Alive][White]
+[Pawn][Alive][_____] # This can be NULL thanks to maybe filter.
+```
+
+Instead, using the **with** filter (like `Query<Pawn, Alive, White> query;`) we obtain only the first `Entity`, because the **with** filter requires that all the components are assigned:
+```
+[Pawn][Alive][White]
+```
+
+And the **without** filter returns only the second `Entity`, because the **without** filter requires that the component is missing:
+```
+[Pawn][Alive][_____]
 ```
 
 #### Changed
-Is a filter that doesn't put any requirements, it returns the `Component` if assigned or `null`.
-Let's get the just dead _Knights_:
+This filter is useful when you want to fetch the `Entities` if the marked components changed. For example, if you want to take all the pieces that moved in that specific frame you can use the **changed** filter like follow:
 ```GDscript
 func _prepare():
 	with_component(ECS.Piece, IMMUTABLE)
-	with_component(ECS.Knight, IMMUTABLE)
-	changed_component(ECS.Alive, IMMUTABLE)
+	changed_component(ECS.TransformComponent, IMMUTABLE)
 ```
 ```c++
-Query<Piece, Knight, Changed<Alive>> query;
+Query<Piece, Changed<TransformComponent>> query;
 ```
+The above queries, returns something only when the `TransformComponent` change. Each frame the changed is reset. This is a lot useful when you want to execute code only when the state change.
 
 ## Other features
 ### Fetch the `EntityID`
@@ -130,10 +144,21 @@ func _prepare():
 	with_component(ECS.Knight, IMMUTABLE)
 
 func _for_each(piece, knight, alive):
-	var entity = get_current_entity()
+	var entity = get_current_entity() # <--- Note
 ```
 ```cpp
 Query<EntityID, Piece, Knight> query;
+```
+
+The above query, returns the `EntityID` so you can perform operations like `add` or `remove` another `Component` or `remove` the `Entity`. 
+```
+[EntityID 0][Piece]
+[EntityID 1][Piece]
+[EntityID 2][Piece]
+[EntityID 3][Piece]
+[EntityID 4][Piece]
+[EntityID 5][Piece]
+[EntityID 6][Piece]
 ```
 
 ### Count the entities of this `Query`.
