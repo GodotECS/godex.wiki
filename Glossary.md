@@ -7,6 +7,7 @@ This page is a collection of keywords used in **Godex**.
 - [WorldECS](https://github.com/GodotECS/godex/wiki/Glossary#WorldECS)
 - [System](https://github.com/GodotECS/godex/wiki/Glossary#System)
 - [Query](https://github.com/GodotECS/godex/wiki/Glossary#Query)
+- [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery)
 - [Storage](https://github.com/GodotECS/godex/wiki/Glossary#Storage)
 - [BatchStorage](https://github.com/GodotECS/godex/wiki/Glossary#BatchStorage)
 - [Batch](https://github.com/GodotECS/godex/wiki/Glossary#Batch)
@@ -86,6 +87,11 @@ void move_system(Query<Velocity, TransformComponent> &p_query){}
 void heal_system(Query<Health, Heal, Maybe<ExtraHealPowerup>> &p_query){}
 void damage_system(Query<Health, Damage, Without<Immunity>> &p_query){}
 ```
+
+# DynamicQuery
+The `DynamicQuery` is exactly like the `Query`, with the difference that can be used when you code a script; while the `Query` can be used when you use C++.
+
+You can read more about those two: https://github.com/GodotECS/godex/wiki/Query
 
 # Storage
 The `Storage` is the memory class used to store the components. There are different type of storage, each with a different set of features.
