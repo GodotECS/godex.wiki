@@ -63,7 +63,7 @@ List of some `Databag`s:
 - `EngineDatabag`: Where the engine details are stored.
 
 # World
-The `World` is the container of all ECS data: `Entities`, `Component`s, `Databag`s.
+The `World` contains all the `Entities`, all the `Component`s, all the `Databag`s. Think about the `World`, like the container of all the data.
 
 # WorldECS
 The `WorldECS` is a `Node` that wraps the `World`, so you can easily add it to your main scene. It's a lot similar to the `Environment` node. It allow to set the `Pipelines`, configure the `Component` storage, provides some utilities to easily access the `Databag`s, `Component`s; It allows to easily create new `Entities`, etc...
