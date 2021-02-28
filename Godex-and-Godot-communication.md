@@ -1,0 +1,99 @@
+The power of Godex is that it's Godot baked, and in other words it's possible to take advantage of both the **Godot Node** mechanism and the **Godex ECS** mechanism: but how can we make both communicate?
+
+> ⭐ Before to continue, it's advised to read [this article](https://github.com/GodotECS/godex/wiki/Godot-with-Godex) where it's explained how Godot and Godex can stay in the same project.
+
+The game I'm working on is called Wander, and the idea is to code the game play using Godex ECS, but use Godot Nodes to code the Character animations. As you can imagine, the Character animations a lot depends on the gameplay mechanics:
+- If the Character jumps, the jump animation must play.
+- If the Character loses health the UI must be updated.
+- ...
+
+### Read from Godex
+So, we need a way to extract those info from the [World](https://github.com/GodotECS/godex/wiki/Glossary#World), and this is done via [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
+
+Inside the `_process()` function, of the **AnimationPlayer.gd** attached to the `AnimationPlayer` node, we can have the following code:
+```gdscript
+var query: DynamicQuery = null
+
+
+func _ready():
+	query = DynamicQuery.new()
+	query.with_component(ECS.Player, false)
+	query.with_component(ECS.Health, false)
+	query.with_component(ECS.Shield, false)
+	query.maybe_component(ECS.Stunned, false)
+	query.maybe_component(ECS.HasBall, false)
+	query.maybe_component(ECS.HasWeapon, false)
+
+
+func _process(delta: float):
+	## Extracts the gamplay info and animate the Character.
+
+	# Prepare the query to extract data from the World
+	query.begin(ECS.get_active_world())
+
+	while query.is_not_done():
+		var health_comp = query.get_component(1)
+		var shield_comp = query.get_component(2)
+		var stunned_comp = query.get_component(3)
+		var has_ball_comp = query.get_component(4)
+		var has_weapon_comp = query.get_component(5)
+
+		if stunned_comp != null:
+			# Note Stunned, Animate running.
+			pass
+		else:
+			# Stunned, Animate stunned.
+			pass
+
+		# etc...
+
+		query.next()
+
+	query.end()
+```
+
+In the above script, in our dear `_process()` function, we are extracting the data from the [World](https://github.com/GodotECS/godex/wiki/Glossary#World).
+
+### Write to Godex
+Sometimes, we need to do the opposite operation, we have to bring information from Godot to Godex; this translates to write data inside the [World](https://github.com/GodotECS/godex/wiki/Glossary#World), that guess what can also be done via [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
+
+Let's suppose we have an `Area` that emits a signal when the `Character` enters, and so we want to decrease the health by **10**:
+
+```gdscript
+var query: DynamicQuery = null
+
+
+func _ready():
+	query = DynamicQuery.new()
+	query.with_component(ECS.Health, true) # This time it's MUTABLE
+
+
+func _on_Area3D_body_entered(body):
+	if body is Character:
+		# This body is a character, let's decreate the health.
+		query.begin(ECS.get_active_world())
+
+		# This extracts the `Entity` node from the Character that entered the Area.
+		# Imagine that the Character scene is as follows:
+		# Character (RigidBody) 
+		#  |- CharacterEntity (Entity)
+		var entity = body.get_child("CharacterEntity")
+		
+		# If the `World` has this entity, fetch it.
+		if query.has(entity.get_entity_id()):
+			# Fetches a specific entity ID. You can think about it like data_array[entity_id]
+			query.fetch(entity.get_entity_id())
+
+			# Take the component health
+			var health_comp = query.get_component(0)
+
+			# Deal damage to this entity.
+			health_comp.health -= 10;
+
+		query.end()
+```
+
+The above script, shows how to write data from a normal script to the `World` ECS (note `health_comp.health -= 10;`).
+
+### Conclusion
+If you need to use a Godot only feature, or for any reason you need to exchange data between Godot and Godex, _Read_ and _Write_ data from the Godex `World` using a normal Godot script is possible and easy thanks [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
