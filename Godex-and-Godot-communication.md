@@ -2,9 +2,9 @@ The power of Godex is that it's Godot baked, and in other words it's possible to
 
 > ⭐ Before to continue, it's advised to read [this article](https://github.com/GodotECS/godex/wiki/Godot-with-Godex) where it's explained how Godot and Godex can stay in the same project.
 
-The game I'm working on is called Wander, and the idea is to code the game play using Godex ECS, but use Godot Nodes to code the Character animations. As you can imagine, the Character animations a lot depends on the gameplay mechanics:
+The game I'm working on is called Wander, and the idea is to code the game play using Godex ECS, while use the Godot Nodes to code the Character animations. As you can imagine, the Character animations a lot depends on the gameplay mechanics:
 - If the Character jumps, the jump animation must play.
-- If the Character loses health the UI must be updated.
+- If the Character is stunned, the stun animation should play.
 - ...
 
 ### Read from Godex
@@ -52,12 +52,12 @@ func _process(delta: float):
 	query.end()
 ```
 
-In the above script, in our dear `_process()` function, we are extracting the data from the [World](https://github.com/GodotECS/godex/wiki/Glossary#World).
+The above script, in our dear `_process()` function, extracts data from the Godex [World](https://github.com/GodotECS/godex/wiki/Glossary#World), and perform operation with it: which in this case is animate the Character.
 
 ### Write to Godex
-Sometimes, we need to do the opposite operation, we have to bring information from Godot to Godex; this translates to write data inside the [World](https://github.com/GodotECS/godex/wiki/Glossary#World), that guess what can also be done via [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
+Sometimes, we need to do the opposite operation, we have to bring information from Godot to Godex; this translates to write data inside the [World](https://github.com/GodotECS/godex/wiki/Glossary#World), that guess what, can also be done via [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
 
-Let's suppose we have an `Area` that emits a signal when the `Character` enters, and so we want to decrease the health by **10**:
+Let's suppose that we have an `Area` that emits a signal when the `Character` enters, and so we want to decrease the health by **10**:
 
 ```gdscript
 var query: DynamicQuery = null
@@ -93,7 +93,11 @@ func _on_Area3D_body_entered(body):
 		query.end()
 ```
 
-The above script, shows how to write data from a normal script to the `World` ECS (note `health_comp.health -= 10;`).
+Each time a new Character enters the `Area`, this script uses the [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery) to fetch the entity and subtract 10 points of health (note `health_comp.health -= 10;`).
 
 ### Conclusion
-If you need to use a Godot only feature, or for any reason you need to exchange data between Godot and Godex, _Read_ and _Write_ data from the Godex `World` using a normal Godot script is possible and easy thanks [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
+If you need to use a Godot only feature, or for any reason you need to exchange data between Godot and Godex, _Read_ and _Write_ data from the Godex `World` using a normal Godot script is possible and easy thanks to [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
+
+The advantage of this setup is that I can decide to use Godot or Godex depending on the functionality to implement. The hidden advantage is that the features remain pretty well separated. Even if some features are integrated using the `Node` mechanism, since they depend on Godex, it's unlikely that the final code will bloat.
+
+I hope it was helpful, if you have any question, or you want to go more in depth, join the community on [discord](https://discord.gg/EFmWpf869q) ✌️.
