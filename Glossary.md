@@ -4,6 +4,7 @@ This page is a collection of keywords used in **Godex**.
 - [Tag](https://github.com/GodotECS/godex/wiki/Glossary#Tag)
 - [Databag](https://github.com/GodotECS/godex/wiki/Glossary#Databag)
 - [World](https://github.com/GodotECS/godex/wiki/Glossary#World)
+- [WorldECS](https://github.com/GodotECS/godex/wiki/Glossary#WorldECS)
 - [System](https://github.com/GodotECS/godex/wiki/Glossary#System)
 - [Query](https://github.com/GodotECS/godex/wiki/Glossary#Query)
 - [Storage](https://github.com/GodotECS/godex/wiki/Glossary#Storage)
@@ -63,6 +64,10 @@ List of some `Databag`s:
 
 # World
 The `World` is the container of all ECS data: `Entities`, `Component`s, `Databag`s.
+
+# WorldECS
+The `WorldECS` is a `Node` that wraps the `World`, so you can easily add it to your main scene. It's a lot similar to the `Environment` node. It allow to set the `Pipelines`, configure the `Component` storage, provides some utilities to easily access the `Databag`s, `Component`s; It allows to easily create new `Entities`, etc...
+So this `Node` is the main entry point for the ECS.
 
 # System
 The `System` is just a function that perform some operations on the `World` data. It manipulates (transform) the `Entities`, `Component`s, `Databag`s data. The `System` is defined by the user, and represent a piece of game logic.
