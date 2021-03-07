@@ -11,7 +11,7 @@ This page is a collection of keywords used in **Godex**.
 - [Storage](https://github.com/GodotECS/godex/wiki/Glossary#Storage)
 - [BatchStorage](https://github.com/GodotECS/godex/wiki/Glossary#BatchStorage)
 - [Batch](https://github.com/GodotECS/godex/wiki/Glossary#Batch)
-- [Event](https://github.com/GodotECS/godex/wiki/Glossary#Event)
+- [EventComponent](https://github.com/GodotECS/godex/wiki/Glossary#EventComponent)
 
 # Entity
 An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything, and its behaviour is driven by the assigned components.
@@ -102,13 +102,16 @@ The `Storage` is the memory class used to store the components. There are differ
 Exactly like the `Storage` but allow to store more entries of the same `Compnent` per `Entity`. For example, you can have an `Entity` with more `Damage` component.
 
 # Batch
-The `Batch` is returned by the `Query` to give access to the `Component`s stored in batches.
+The `Batch` is a filter that can be used with the `Query` to give access to the `Component`s stored in batches.
 
-# Event
-The `Event` is a `Component` that at the end of each frame it's automatically destroyed. It's super useful to code one time messages or events.
+# EventComponent
+The `Event` is a `Component` and behaves exactly like it; however, at the end of each frame it's automatically destroyed. It's super useful to code one time messages or events.
+
 Useful to create mechanisms like:
 - The damage mechanics.
 - The healing mechanics.
 - The hit mechanics.
 - The enter/exit mechanics.
 - The button click mechanics.
+
+The `EventComponent` is usually stored inside a [Batch Storage](https://github.com/GodotECS/godex/wiki/Glossary#batchstorage), so is possible to accumulate them overtime.
