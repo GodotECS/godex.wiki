@@ -188,9 +188,11 @@ Remember that the fist valid filter is returned.
 
 > ⚠️ Known limitations:
 > `Query<Flatten<TagA, TagB>>` if you have an `Entity` that satisfy more filters, like in the below case (**Entity 2**):
+> ```
 >	[Entity 0, TagA, ___]
 >	[Entity 1, ___, TagB]
 >	[Entity 2, TagA,TagB]
+> ```
 > The query fetches the **Entity 2** twice, but the first specified component is always taken (in this case the `TagA`).
 > _Remove this limitation would be a lot more expensive than useful._
 
