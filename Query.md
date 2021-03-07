@@ -165,37 +165,6 @@ for( auto [mesh_comp, colour] : query ){
 
 With the `Flatten` filter you can specify many components, and it returns the first valid. The `Flatten` filter, fetches the data if at least one of its own filters is satisfied.
 
-For example, this `Query<Flatten<TagA, TagB>>` returns all the entities that contains `TagA` or `TagB`.
-The syntax to extract the data is the following:
-```c++
-Query<Flatten<TagA, TagB>> query;
-auto [tag] = query[entity_1];
-if( tag.is<TagA>() ){
-	TagA* tag_a = tag.as<TagA>();
-} else
-if( tag.is<TagB>() ){
-	TagB* tag_b = tag.as<TagB>();
-}
-```
-
-The `Flatten` filter, supports nesting. For example, you can use the `Changed` filter in this way:
-```c++
-Query<Flatten<const TagA, Changed<const TagB>>> query;
-```
-Remember that the fist valid filter is returned.
-
-> 💡 The mutability matters (`const`).
-
-> ⚠️ Known limitations:
-> `Query<Flatten<TagA, TagB>>` if you have an `Entity` that satisfy more filters, like in the below case (**Entity 2**):
-> ```
->	[Entity 0, TagA, ___]
->	[Entity 1, ___, TagB]
->	[Entity 2, TagA,TagB]
-> ```
-> The query fetches the **Entity 2** twice, but the first specified component is always taken (in this case the `TagA`).
-> _Remove this limitation would be a lot more expensive than useful._
-
 This filter is a lot useful, let's see an example. Let's say you have the following enemy teams:
 - Enemy team 1
 - Enemy team 2
@@ -241,6 +210,24 @@ In this way, we can fetch directly the needed `Entities`, and the code is much b
 > you don't even need to check the type using `team.is<EnemyTeam1>()`, rather you can just unwrap it `team.as<EnemyTeam>()`.
 > 
 > This is a lot useful when integrating libraries that have polymorphic objects.
+
+The `Flatten` filter, supports nesting. For example, you can use the `Changed` filter in this way:
+```c++
+Query<Flatten<const TagA, Changed<const TagB>>> query;
+```
+Remember that the fist valid filter is returned.
+
+> 💡 The mutability matters (`const`).
+
+> ⚠️ Known limitations:
+> `Query<Flatten<TagA, TagB>>` if you have an `Entity` that satisfy more filters, like in the below case (**Entity 2**):
+> ```
+>	[Entity 0, TagA, ___]
+>	[Entity 1, ___, TagB]
+>	[Entity 2, TagA,TagB]
+> ```
+> The query fetches the **Entity 2** twice, but the first specified component is always taken (in this case the `TagA`).
+> _Remove this limitation would be a lot more expensive than useful._
 
 ## Other features
 ### Fetch the `EntityID`
