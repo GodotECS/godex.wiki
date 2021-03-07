@@ -82,7 +82,7 @@ For example, let's say we are coding the chess; this is how I would organize my 
 > ....
 > ```
 
-#### Without
+### Without
 Is a filter that requires the component is not assigned to the `Entity`.
 Let's count the dead **pieces**, for the **black** side:
 ```GDscript
@@ -95,7 +95,7 @@ func _prepare():
 Query<Piece, Black, Without<Alive>> query;
 ```
 
-#### Maybe
+### Maybe
 This filter is a crossover between **With** and **Without**: If the specified component is assigned it's returned, otherwise `null`. It's useful when it's necessary to fetch a set of entities but in addition to it, you want to fetch a component that _maybe_ missing. For example, let's say we want to take all the alive **Pawns** in the match, and we want to know if it's _white_.
 
 ```GDscript
@@ -123,7 +123,7 @@ And the **without** filter returns only the second `Entity`, because the **witho
 [Pawn][Alive][_____]
 ```
 
-#### Changed
+### Changed
 This filter is useful when you want to fetch the `Entities` if the marked components changed. For example, if you want to take all the pieces that moved in that specific frame you can use the **changed** filter like follow:
 ```GDscript
 func _prepare():
@@ -135,7 +135,7 @@ Query<Piece, Changed<TransformComponent>> query;
 ```
 The above queries, returns something only when the `TransformComponent` change. Each frame the changed is reset. This is a lot useful when you want to execute code only when the state change.
 
-#### Batch
+### Batch
 The [Batch Storage](https://github.com/GodotECS/godex/wiki/Glossary#batchstorage) has the ability to store multiple [Component](https://github.com/GodotECS/godex/wiki/Glossary#Component) (of the same type) per [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity); It's possible to retrieve those components, by using the [Batch](https://github.com/GodotECS/godex/wiki/Glossary#batch) filter.
 
 The following code, erode the health by the `damage.amount` of each `Entity`.
@@ -161,7 +161,7 @@ for( auto [mesh_comp, colour] : query ){
 > 💡 The mutability matters (`const`).
 
 
-#### Flatten
+### Flatten
 
 With the `Flatten` filter you can specify many components, and it returns the first valid. The `Flatten` filter, fetches the data if at least one of its own filters is satisfied.
 
@@ -195,6 +195,52 @@ Remember that the fist valid filter is returned.
 > ```
 > The query fetches the **Entity 2** twice, but the first specified component is always taken (in this case the `TagA`).
 > _Remove this limitation would be a lot more expensive than useful._
+
+This filter is a lot useful, let's see an example. Let's say you have the following enemy teams:
+- Enemy team 1
+- Enemy team 2
+- Enemy team 3
+
+One way to code this, is by creating a component that stores the _team_ information, something like this:
+```
+EnemyTeam {
+	team_id: int
+}
+```
+Let's suppose we need to fetch the enemies of the team **1** and **3**; we can do it by using a query that fetches all the `Entities` with the component `EnemyTeam` and using an `if` we can filter it. Something like this:
+```c++
+Query<Name, EnemyTeam> query;
+for(auto [name, team] : query ){
+	if(team.team_id == 1 or team.team_id == 3){
+		print_line(name);
+	}
+}
+```
+As you can imagine, fetch all the data is not so optimal and however the code is ugly, but thanks to `Flatten` filter we have a more elegant and optimal way. So let's see how it looks like.
+
+This time, we create three different components (instead to one):
+- `EnemyTeam1`
+- `EnemyTeam2`
+- `EnemyTeam3`
+
+Our enemies will have the right component depending on the team, so we can fetch it in this way:
+```c++
+Query<name, Flatten<EnemyTeam1, EnemyTeam3>> query;
+for(auto [name, team] : query ){
+	print_line(name);
+}
+```
+In this way, we can fetch directly the needed `Entities`, and the code is much beautiful.
+
+> 🔥 Pro tip: If your fetched components derives all from a base type:
+> ```c++
+> struct EnemyTeam {}
+> struct EnemyTeam1 : public EnemyTeam {}
+> struct EnemyTeam3 : public EnemyTeam {}
+> ```
+> you don't even need to check the type using `team.is<EnemyTeam1>()`, rather you can just unwrap it `team.as<EnemyTeam>()`.
+> 
+> This is a lot useful when integrating libraries that have polymorphic objects.
 
 ## Other features
 ### Fetch the `EntityID`
