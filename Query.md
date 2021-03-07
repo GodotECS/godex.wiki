@@ -135,6 +135,65 @@ Query<Piece, Changed<TransformComponent>> query;
 ```
 The above queries, returns something only when the `TransformComponent` change. Each frame the changed is reset. This is a lot useful when you want to execute code only when the state change.
 
+#### Batch
+The [Batch Storage](https://github.com/GodotECS/godex/wiki/Glossary#batchstorage) has the ability to store multiple [Component](https://github.com/GodotECS/godex/wiki/Glossary#Component) (of the same type) per [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity); It's possible to retrieve those components, by using the [Batch](https://github.com/GodotECS/godex/wiki/Glossary#batch) filter.
+
+The following code, erode the health by the `damage.amount` of each `Entity`.
+```c++
+Query<Health, Batch<const DamageEvent>> query;
+for( auto [health_comp, damage] : query ){
+	for(uint32_t i = 0; i < damage.get_size(); i+=1){
+		health_comp.health -= damage.amount;
+	}
+}
+```
+> 📝 Note, this snippet computes the damage for all the `Entities` in the world no matter the type.
+
+This filter, allow filter nesting, so you can combine in this way: 
+```c++
+Query<Batch<Changed<const Colour>>> query;
+for( auto [mesh_comp, colour] : query ){
+	for(uint32_t i = 0; i < colour.get_size(); i+=1){
+		print_line(colour);
+	}
+}
+```
+> 💡 The mutability matters (`const`).
+
+
+#### Flatten
+
+With the `Flatten` filter you can specify many components, and it returns the first valid. The `Flatten` filter, fetches the data if at least one of its own filters is satisfied.
+
+For example, this `Query<Flatten<TagA, TagB>>` returns all the entities that contains `TagA` or `TagB`.
+The syntax to extract the data is the following:
+```c++
+Query<Flatten<TagA, TagB>> query;
+auto [tag] = query[entity_1];
+if( tag.is<TagA>() ){
+	TagA* tag_a = tag.as<TagA>();
+} else
+if( tag.is<TagB>() ){
+	TagB* tag_b = tag.as<TagB>();
+}
+```
+
+The `Flatten` filter, supports nesting. For example, you can use the `Changed` filter in this way:
+```c++
+Query<Flatten<const TagA, Changed<const TagB>>> query;
+```
+Remember that the fist valid filter is returned.
+
+> 💡 The mutability matters (`const`).
+
+> ⚠️ Known limitations:
+> `Query<Flatten<TagA, TagB>>` if you have an `Entity` that satisfy more filters, like in the below case (**Entity 2**):
+>	[Entity 0, TagA, ___]
+>	[Entity 1, ___, TagB]
+>	[Entity 2, TagA,TagB]
+> The query fetches the **Entity 2** twice, but the first specified component is always taken (in this case the `TagA`).
+> _Remove this limitation would be a lot more expensive than useful._
+
 ## Other features
 ### Fetch the `EntityID`
 Sometimes, it's useful to know the `EntityID` you are fetching; You can extract this information in this way:
