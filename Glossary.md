@@ -16,6 +16,8 @@ This page is a collection of keywords used in **Godex**.
 # Entity
 An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything, and its behaviour is driven by the assigned components.
 
+_Under the hood, the entity is just an ID._
+
 **Example**
 
 ![external-content duckduckgo com](https://user-images.githubusercontent.com/8342599/104850513-e35ec900-58ef-11eb-9e75-62d61fc43f2f.png)
