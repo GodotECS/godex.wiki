@@ -161,9 +161,9 @@ for( auto [mesh_comp, colour] : query ){
 > 💡 The mutability matters (`const`).
 
 
-### Flatten
+### Any
 
-With the `Flatten` filter you can specify many components, and it returns the first valid. The `Flatten` filter, fetches the data if at least one of its own filters is satisfied.
+With the `Any` filter you can specify many components, and it returns the first valid `component`. The `Any` filter, fetches the data if at least one of its own filters is satisfied.
 
 This filter is a lot useful, let's see an example. Let's say you have the following enemy teams:
 - Enemy team 1
@@ -185,7 +185,7 @@ for(auto [name, team] : query ){
 	}
 }
 ```
-As you can imagine, fetch all the data is not so optimal and however the code is ugly, but thanks to `Flatten` filter we have a more elegant and optimal way. So let's see how it looks like.
+As you can imagine, fetch all the data is not so optimal and however the code is ugly, but thanks to `Any` filter we have a more elegant and optimal way. So let's see how it looks like.
 
 This time, we create three different components (instead to one):
 - `EnemyTeam1`
@@ -194,7 +194,7 @@ This time, we create three different components (instead to one):
 
 Our enemies will have the right component depending on the team, so we can fetch it in this way:
 ```c++
-Query<name, Flatten<EnemyTeam1, EnemyTeam3>> query;
+Query<name, Any<EnemyTeam1, EnemyTeam3>> query;
 for(auto [name, team] : query ){
 	print_line(name);
 }
@@ -211,16 +211,16 @@ In this way, we can fetch directly the needed `Entities`, and the code is much b
 > 
 > This is a lot useful when integrating libraries that have polymorphic objects.
 
-The `Flatten` filter, supports nesting. For example, you can use the `Changed` filter in this way:
+The `Any` filter, supports nesting. For example, you can use the `Changed` filter in this way:
 ```c++
-Query<Flatten<const TagA, Changed<const TagB>>> query;
+Query<Any<const TagA, Changed<const TagB>>> query;
 ```
 Remember that the fist valid filter is returned.
 
 > 💡 The mutability matters (`const`).
 
 > ⚠️ Known limitations:
-> `Query<Flatten<TagA, TagB>>` if you have an `Entity` that satisfy more filters, like in the below case (**Entity 2**):
+> `Query<Any<TagA, TagB>>` if you have an `Entity` that satisfy more filters, like in the below case (**Entity 2**):
 > ```
 >	[Entity 0, TagA, ___]
 >	[Entity 1, ___, TagB]
