@@ -164,6 +164,7 @@ for( auto [mesh_comp, colour] : query ){
 ### Any
 
 With the `Any` filter you can specify many components, and it returns the first valid `component`. The `Any` filter, fetches the data if at least one of its own filters is satisfied.
+For example, this `Query<Any<TagA, TagB>>` returns all the entities that contains TagA or TagB.
 
 This filter is a lot useful, let's see an example. Let's say you have the following enemy teams:
 - Enemy team 1
