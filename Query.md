@@ -82,21 +82,28 @@ For example, let's say we are coding the chess; this is how I would organize my 
 > ....
 > ```
 
-### Without
-Is a filter that requires the component is not assigned to the `Entity`.
+### Not
+The `Not` is a filter that inverts the behavior, similar to `!is_valid` or `not is_valid`. For example, it's possible to exclude a component by using it.
 Let's count the dead **pieces**, for the **black** side:
 ```GDscript
 func _prepare():
 	with_component(ECS.Piece, IMMUTABLE)
 	with_component(ECS.Black, IMMUTABLE)
-	without_component(ECS.Alive, IMMUTABLE)
+	not_component(ECS.Alive, IMMUTABLE)
 ```
 ```c++
-Query<Piece, Black, Without<Alive>> query;
+Query<Piece, Black, Not<Alive>> query;
 ```
+With it, we inverted the `With` meaning, becoming `Without`.
+
+> Note: 💡
+> 
+> This filter can be nested with other filters.
+> - For example `Not<Changed<Position>>`: It returns the Position if not changed.
+
 
 ### Maybe
-This filter is a crossover between **With** and **Without**: If the specified component is assigned it's returned, otherwise `null`. It's useful when it's necessary to fetch a set of entities but in addition to it, you want to fetch a component that _maybe_ missing. For example, let's say we want to take all the alive **Pawns** in the match, and we want to know if it's _white_.
+This filter, instead of exclude the Entity when not satisfied (like `Not` does) it put a `Null` but the Entity's components are fetched anyway. It's like a crossover between **With** and **Not**. It's useful when it's necessary to fetch a set of entities but in addition to it, you want to fetch a component that _maybe_ is missing. For example, let's say we want to take all the alive **Pawns** in the match, and we want to know if it's _white_.
 
 ```GDscript
 func _prepare():
@@ -118,10 +125,15 @@ Instead, using the **with** filter (like `Query<Pawn, Alive, White> query;`) we 
 [Pawn][Alive][White]
 ```
 
-And the **without** filter returns only the second `Entity`, because the **without** filter requires that the component is missing:
+And the **not** filter returns only the second `Entity`, because the **not** filter requires that the component is missing:
 ```
 [Pawn][Alive][_____]
 ```
+
+> Note: 💡
+> 
+> This filter can be nested with other filters.
+> - For example `Maybe<Changed<Position>>`: It returns the component if changed, otherwise `null`.
 
 ### Changed
 This filter is useful when you want to fetch the `Entities` if the marked components changed. For example, if you want to take all the pieces that moved in that specific frame you can use the **changed** filter like follow:
@@ -134,6 +146,12 @@ func _prepare():
 Query<Piece, Changed<TransformComponent>> query;
 ```
 The above queries, returns something only when the `TransformComponent` change. Each frame the changed is reset. This is a lot useful when you want to execute code only when the state change.
+
+> Note: 💡
+> 
+> This filter can be nested with other filters.
+> - For example `Not<Changed<Position>>`: It returns the Position if not changed.
+> - For example `Maybe<Changed<Position>>`: It returns the component if changed, otherwise `null`.
 
 ### Batch
 The [Batch Storage](https://github.com/GodotECS/godex/wiki/Glossary#batchstorage) has the ability to store multiple [Component](https://github.com/GodotECS/godex/wiki/Glossary#Component) (of the same type) per [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity); It's possible to retrieve those components, by using the [Batch](https://github.com/GodotECS/godex/wiki/Glossary#batch) filter.
@@ -157,11 +175,19 @@ for( auto [mesh_comp, colour] : query ){
 		print_line(colour);
 	}
 }
+
+// Query<Batch<Not<Changed<const Colour>>>> query;
 ```
 > 💡 The mutability matters (`const`).
 
 
 ### Any
+
+With the `Any` filter you can specify many components, and it returns **all** if at least one is valid.
+
+...
+
+### Join
 
 With the `Any` filter you can specify many components, and it returns the first valid `component`. The `Any` filter, fetches the data if at least one of its own filters is satisfied.
 For example, this `Query<Any<TagA, TagB>>` returns all the entities that contains TagA or TagB.
