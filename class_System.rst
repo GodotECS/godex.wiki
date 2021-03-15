@@ -29,7 +29,7 @@ Methods
 +------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | void | `with_storage <class_System_method_with_storage>`_ **(** int component_id **)**                                                             |
 +------+------------------------------------------------------------------------------------------------------------------------------------------------+
-| void | `without_component <class_System_method_without_component>`_ **(** int component_id **)**                                                   |
+| void | `not_component <class_System_method_not_component>`_ **(** int component_id **)**                                                           |
 +------+------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Enumerations
@@ -92,9 +92,9 @@ Method Descriptions
 
 ----
 
-.. _class_System_method_without_component:
+.. _class_System_method_not_component:
 
-- void **without_component** **(** int component_id **)**
+- void **not_component** **(** int component_id **)**
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`
