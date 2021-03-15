@@ -1,5 +1,26 @@
 One of the main concept of ECS is to organize the data inside the [Storage](https://github.com/GodotECS/godex/wiki/Glossary#Storage). Usually, the data is fetched from the [Systems](https://github.com/GodotECS/godex/wiki/Glossary#System) (In godex you can also fetch the data from any Godot function, like `_ready` or `_process`) using a [Query](https://github.com/GodotECS/godex/wiki/Glossary#query). This page, is fully dedicated to the [Query](https://github.com/GodotECS/godex/wiki/Glossary#query) and how to use it.
 
+### Index
+- [Query overview](https://github.com/GodotECS/godex/wiki/Query)
+  - [Query & DynamicQuery](https://github.com/GodotECS/godex/wiki/Query#query--dynamicquery)
+  - [Syntax](https://github.com/GodotECS/godex/wiki/Query#syntax)
+  - [What a Query does](https://github.com/GodotECS/godex/wiki/Query#what-a-query-does)
+- [Query filters](https://github.com/GodotECS/godex/wiki/Query#query-filters)
+  - [Base filter](https://github.com/GodotECS/godex/wiki/Query#base-filter)
+  - [Not filter](https://github.com/GodotECS/godex/wiki/Query#not)
+  - [Maybe filter](https://github.com/GodotECS/godex/wiki/Query#maybe)
+  - [Changed filter](https://github.com/GodotECS/godex/wiki/Query#maybe)
+  - [Batch filter](https://github.com/GodotECS/godex/wiki/Query#batch)
+  - [Any filter](https://github.com/GodotECS/godex/wiki/Query#batch)
+  - [Join filter](https://github.com/GodotECS/godex/wiki/Query#join)
+- [Other features](https://github.com/GodotECS/godex/wiki/Query#other-features)
+  - [Count the entities of this Query](https://github.com/GodotECS/godex/wiki/Query#count-the-entities-of-this-query)
+  - [Global and Local space](https://github.com/GodotECS/godex/wiki/Query#global-and-local-space)
+  - [Fetch specific entity](https://github.com/GodotECS/godex/wiki/Query#fetch-specific-entity)
+  - [Tuple get](https://github.com/GodotECS/godex/wiki/Query#tuple-get)
+- [Performances](https://github.com/GodotECS/godex/wiki/Query#performances)
+- [Conclusion](https://github.com/GodotECS/godex/wiki/Query#conclusion)
+
 ## Query & DynamicQuery
 Godex can be used from scripting but also from native code (C++). To guarantee both the best, it was chosen to have a dedicated mechanism for each approach:
 - The **Query** is used by C++ `Systems`; it's statically compiled so to guarantee the best performance.
