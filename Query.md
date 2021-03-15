@@ -11,7 +11,7 @@ One of the main concept of ECS is to organize the data inside the [Storage](http
   - [Maybe filter](https://github.com/GodotECS/godex/wiki/Query#maybe)
   - [Changed filter](https://github.com/GodotECS/godex/wiki/Query#changed)
   - [Batch filter](https://github.com/GodotECS/godex/wiki/Query#batch)
-  - [Any filter](https://github.com/GodotECS/godex/wiki/Query#batch)
+  - [Any filter](https://github.com/GodotECS/godex/wiki/Query#any)
   - [Join filter](https://github.com/GodotECS/godex/wiki/Query#join)
 - [Other features](https://github.com/GodotECS/godex/wiki/Query#other-features)
   - [Count the entities of this Query](https://github.com/GodotECS/godex/wiki/Query#count-the-entities-of-this-query)
