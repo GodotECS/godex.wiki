@@ -315,6 +315,21 @@ for(auto [transform] : query.space(GLOBAL)) {
 }
 ```
 
+### Tuple `get`
+The Query returns the `QueryResultTuple`, that can be unpacked using the structured bindings.
+```c++
+auto [ comp_1, comp_2 ] = query_result;
+```
+
+Sometimes it's useful to extra just one component from it, so you can use the function `get<>()`:
+```c++
+Query<Transform, Mesh> query;
+
+auto result = query[entity_1];
+Transform* transform = get<0>(result);
+Mesh* mesh = get<1>(result);
+```
+
 ## Performances
 Under the hood, the `Query` and the `DynamicQuery` are able to iterate only the needed `Entities`, depending on the filters that you provide, so no resource is wasted. For example, if you have a game with a million `Entities` that are using the `TransformComponent`, and you need to fetch only the changed one: the following query `Query<Changed<TransformComponent>>` will only fetch the changed components, thanks to a storage that keeps track of it.
 
