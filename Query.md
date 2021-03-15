@@ -326,3 +326,5 @@ Even if it's blazing fast for a storage to keep track of the changed `Component`
 
 # Conclusion
 This is the conclusion for this overview of the Query mechanism in Godex, if you have any question join the community on [discord](https://discord.gg/EFmWpf869q) ✌️.
+
+![ExampleQueries](https://user-images.githubusercontent.com/8342599/111120952-4ffee880-856c-11eb-8084-8e56b688dcc4.png)
