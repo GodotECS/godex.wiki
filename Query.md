@@ -110,7 +110,7 @@ func _prepare():
 Query<Piece, Black, Not<Alive>> query;
 ```
 
-> Note 💡 This filter can be nested with other filters too.
+> 💡 Note, this filter can be nested with other filters.
 > - For example: `Not<Changed<Position>>`: It returns the Position if not changed.
 
 
@@ -143,7 +143,7 @@ Query<Pawn, Alive, Maybe<White>> query;
 > ```
 
 
-> Note: 💡 This filter can be nested with other filters.
+> 💡 Note, this filter can be nested with other filters.
 > - For example `Maybe<Changed<Position>>`: It returns the component if changed, otherwise `null`.
 
 ### Changed
@@ -160,7 +160,7 @@ The above queries, returns something only when the `TransformComponent` change. 
 
 > Note 📝 Each frame the **changed** flag is reset, so unless it changes again, the query will not fetch it.
 
-> Note 💡 This filter can be nested with other filters.
+> 💡 Note, this filter can be nested with other filters.
 > - `Not<Changed<Position>>`: It returns the Position if not changed. For example:
 > - `Maybe<Changed<Position>>`: It returns the component if changed, otherwise `null`.
 
@@ -178,58 +178,71 @@ for( auto [health_comp, damage] : query ){
 ```
 > 📝 Note, this snippet computes the damage for all the `Entities` in the world no matter the type.
 
-> Note 💡 This filter can be nested with other filters:
+> 💡 Note, this filter can be nested with other filters:
 > - `Query<Batch<Changed<Colour>>>`: Fetches the colours if changed.
 > - `Query<Batch<Not<Changed<Colour>>>>`: Fetches the colours if NOT changed.
 > - `Query<Batch<Not<Changed<const Colour>>>>`: Fetches the colours **IMMUTABLE** if NOT changed.
 
 
 ### Any
+Inside the `Any` filter you can specify many components, and it returns **all** if at least one is found.
+```c++
+Query<Any<Sword, Shield, Helm, Armor> query;
+```
+> ✅ You can read it like: Take all if one is satisfied.
 
-With the `Any` filter you can specify many components, and it returns **all** if at least one is valid.
+This filter is really useful when used with the `Changed` filter.
 
-...
+For example, let's pretend our combat mechanics has the concept of element resistance, so we have the following components:
+- `FireResistance(amount: float)`
+- `IceResistance(amount: float)`
+- `BaseArmore(amount: float)`
+When one of those change, we have to recompute the base armor, so we can write:
+```c++
+Query<BaseArmore, Any<Changed<const FireResistance>, Changed<const IceResistance>>> query;
+for( auto [armor, fire, ice, earth, toxic] : query ) {
+    armor.amount = fire.amount + ice.amount + earth.amount + toxic.amount;
+    armor.amount *= 0.2;
+}
+```
+
+The `Any` filter allow us to treat many components as one, so we can split a concept to many components. A really obvious example is if our `Transform` would be split to its tree sub parts: `Position` `Rotation` `Scale`.
+
+```c++
+// We can recompute the transform, if one of those components changes:
+Query<Any<Changed<Position>, Changed<Rotation>, Changed<Scale>>> query;
+for( auto [position, rotation, scale] : query ){
+    // ...
+}
+```
+
+> 📝 Note, the query returns a tuple that allow to easily unpack the components in one row.
+
+> 💡 Note, This filter can be nested with other filters too:
+> - `Query<Any<Changed<Position>, Not<Changed<Rotation>>`: Fetches the _Position_ and the _Rotation_, if the _Position_ is changed **OR** the __Rotation__ is Not changed.
+
+> ⚠️ Beware, you **can't** nest multiple `Any`, it doesn't make sense:
+> - `Query<Any<Position, Any<Rotation, Scale>>`
 
 ### Join
+With the `Join` filter you can specify many components, and it returns the first valid `component`. The `Join` filter, fetches the data if at least one of its own filters is satisfied.
 
-With the `Any` filter you can specify many components, and it returns the first valid `component`. The `Any` filter, fetches the data if at least one of its own filters is satisfied.
-For example, this `Query<Any<TagA, TagB>>` returns all the entities that contains TagA or TagB.
-
-This filter is a lot useful, let's see an example. Let's say you have the following enemy teams:
-- Enemy team 1
-- Enemy team 2
-- Enemy team 3
-
-One way to code this, is by creating a component that stores the _team_ information, something like this:
-```
-EnemyTeam {
-	team_id: int
-}
-```
-Let's suppose we need to fetch the enemies of the team **1** and **3**; we can do it by using a query that fetches all the `Entities` with the component `EnemyTeam` and using an `if` we can filter it. Something like this:
 ```c++
-Query<Name, EnemyTeam> query;
-for(auto [name, team] : query ){
-	if(team.team_id == 1 or team.team_id == 3){
-		print_line(name);
-	}
-}
+Query<Join<TagA, TagB>>
 ```
-As you can imagine, fetch all the data is not so optimal and however the code is ugly, but thanks to `Any` filter we have a more elegant and optimal way. So let's see how it looks like.
+> ✅ You can read it like: Take _TagA_ **OR** _TagB_.
 
-This time, we create three different components (instead to one):
+Let's say the enemies can have two teams, and for each team we have a component:
 - `EnemyTeam1`
 - `EnemyTeam2`
-- `EnemyTeam3`
 
-Our enemies will have the right component depending on the team, so we can fetch it in this way:
+Our enemies will have one or the other depending on the team, so we can fetch it in this way:
 ```c++
-Query<name, Any<EnemyTeam1, EnemyTeam3>> query;
+Query<name, Join<EnemyTeam1, EnemyTeam2>> query;
 for(auto [name, team] : query ){
 	print_line(name);
 }
 ```
-In this way, we can fetch directly the needed `Entities`, and the code is much beautiful.
 
 > 🔥 Pro tip: If your fetched components derives all from a base type:
 > ```c++
@@ -241,23 +254,9 @@ In this way, we can fetch directly the needed `Entities`, and the code is much b
 > 
 > This is a lot useful when integrating libraries that have polymorphic objects.
 
-The `Any` filter, supports nesting. For example, you can use the `Changed` filter in this way:
-```c++
-Query<Any<const TagA, Changed<const TagB>>> query;
-```
-Remember that the fist valid filter is returned.
-
-> 💡 The mutability matters (`const`).
-
-> ⚠️ Known limitations:
-> `Query<Any<TagA, TagB>>` if you have an `Entity` that satisfy more filters, like in the below case (**Entity 2**):
-> ```
->	[Entity 0, TagA, ___]
->	[Entity 1, ___, TagB]
->	[Entity 2, TagA,TagB]
-> ```
-> The query fetches the **Entity 2** twice, but the first specified component is always taken (in this case the `TagA`).
-> _Remove this limitation would be a lot more expensive than useful._
+> 💡 Note, This filter can be nested with other filters too:
+> - `Query<Join<Changed<const TagA>, Changed<TagB>>>`: Take the _TagA_ **OR** the _TabB_ if one of those changed.
+> - `Query<Person, Any<Hat, T-shirt, Join<BlackShoes, Whiteshoes>>>`: Take the _Person_ if it wear an _Hat_ or a _T-Shirt-_ or _BlackShoes_ or _Whiteshoes_.
 
 ## Other features
 ### Fetch the `EntityID`
