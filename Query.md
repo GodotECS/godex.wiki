@@ -315,13 +315,37 @@ for(auto [transform] : query.space(GLOBAL)) {
 }
 ```
 
+### Fetch specific entity
+Iterate it's useful, however it's not the only way to fetch the `Entity` information. Sometimes, it's needed to operate on a specific `Entity` for which we know the ID (`EntityID`).
+
+In these case we can use the following syntax:
+```GDScript
+var entity_id = 1
+
+var query = DynamicQuery()
+query.with(ECS.Transform, IMMUTABLE)
+
+if query.has(entity_id):
+    query.fetch(entity_id)
+
+    var entity_1_transform = query.get_component(0)
+```
+```c++
+EntityID entity_id(1);
+
+Query<Transform> query;
+if( query.has(entity_id) ) {
+    auto [entity_1_transform] = query[entity_id];
+}
+```
+
 ### Tuple `get`
 The Query returns the `QueryResultTuple`, that can be unpacked using the structured bindings.
 ```c++
 auto [ comp_1, comp_2 ] = query_result;
 ```
 
-Sometimes it's useful to extra just one component from it, so you can use the function `get<>()`:
+Sometimes it's useful to extra just one component from it, so you can use the function `get<>()` in C++ (or in GDscript `query.get_component(0)`):
 ```c++
 Query<Transform, Mesh> query;
 
