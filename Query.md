@@ -218,11 +218,12 @@ For example, let's pretend our combat mechanics has the concept of element resis
 - `FireResistance(amount: float)`
 - `IceResistance(amount: float)`
 - `BaseArmore(amount: float)`
+
 When one of those change, we have to recompute the base armor, so we can write:
 ```c++
 Query<BaseArmore, Any<Changed<const FireResistance>, Changed<const IceResistance>>> query;
-for( auto [armor, fire, ice, earth, toxic] : query ) {
-    armor.amount = fire.amount + ice.amount + earth.amount + toxic.amount;
+for( auto [armor, fire, ice] : query ) {
+    armor.amount = fire.amount + ice.amount;
     armor.amount *= 0.2;
 }
 ```
