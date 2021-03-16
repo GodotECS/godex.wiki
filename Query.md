@@ -367,11 +367,12 @@ The Query returns the `QueryResultTuple`, that can be unpacked using the structu
 auto [ comp_1, comp_2 ] = query_result;
 ```
 
-Sometimes it's useful to extra just one component from it, so you can use the function `get<>()` in C++ (or in GDscript `query.get_component(0)`):
+Sometimes it's useful to extract just one component from it, so you can use the function `get<>()` in C++ (or in GDscript `query.get_component(0)`):
 ```c++
 Query<Transform, Mesh> query;
 
 auto result = query[entity_1];
+
 Transform* transform = get<0>(result);
 Mesh* mesh = get<1>(result);
 ```
