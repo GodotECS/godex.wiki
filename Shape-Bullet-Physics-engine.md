@@ -9,3 +9,5 @@ We have the following shapes:
 - `BtShapeBox`: Box shape, can be extended along their axis to form any cuboid shape.
 - `BtShapeSphere`: Sphere with customizable radius.
 - Other shapes are WIP.
+
+➡️ Next chapter: [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
