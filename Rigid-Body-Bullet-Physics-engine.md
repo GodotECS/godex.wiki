@@ -3,4 +3,21 @@
 > This is a work in progress feature that was published to give the possibility to early test it.
 > Any feedback / bug report is welcome but keep in mind that this is subject to changes according to the received feedbacks. 
 
-To add Physics to an [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity), you have to add the [component](https://github.com/GodotECS/godex/wiki/Glossary#Component) `BtRigidBody`. It has some properties like the `mass`, which doesn't need explanations, and the `mode`: `Dynamic`, `Character`, `Static`, `Kinematic`. The 
+You can add physical properties to an [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) by using the [component](https://github.com/GodotECS/godex/wiki/Glossary#Component) `BtRigidBody`. It has some properties like:
+- The **Mass**
+- The **Mode**
+  - _Dynamic_: Physics simulation.
+  - _Character_: Like _dynamic_ but can't rotate, (this is useful when you want to use a Rigid Body like a Character).
+  - _Kinematic_: You, are in charge of moving it. Useful to implement Characters.
+  - _Static_: Body that doesn't move.
+
+## Create a Rigid Body
+To create a Rigid Body you need to create a new [Entity](https://github.com/GodotECS/godex/wiki/Glossary#Entity) and add:
+- TransformComponent
+- Rigid Body
+- [Rigid Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
+- Mesh (Used to visualize it)
+
+In addition you need to set the `Systems`, though first let's quicly read about [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine).
+
+➡️ Next chapter [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
