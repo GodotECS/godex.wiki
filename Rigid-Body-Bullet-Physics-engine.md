@@ -12,12 +12,12 @@ You can add physical properties to an [Entity](https://github.com/GodotECS/godex
   - _Static_: Body that doesn't move.
 
 ## Create a Rigid Body
-To create a Rigid Body you need to create a new [Entity](https://github.com/GodotECS/godex/wiki/Glossary#Entity) and add:
+To create a Rigid Body you need to create a new [Entity](https://github.com/GodotECS/godex/wiki/Glossary#Entity) and add the [components](https://github.com/GodotECS/godex/wiki/Glossary#component):
 - TransformComponent
 - Rigid Body
 - [Rigid Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
 - Mesh (Used to visualize it)
 
-In addition you need to set the `Systems`, though first let's quicly read about [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine).
+In addition you need to set the [Systems](https://github.com/GodotECS/godex/wiki/Glossary#system), though first let's quickly read about [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine).
 
 ➡️ Next chapter [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
