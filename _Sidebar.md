@@ -10,7 +10,7 @@
   - [Query](https://github.com/GodotECS/godex/wiki/Query)
   - [Godot & Godex communication](https://github.com/GodotECS/godex/wiki/Godex-and-Godot-communication)
 - [Bullet Physics Engine](https://github.com/GodotECS/godex/wiki/Bullet-Physics-engine)
-  - [Rigid Body]()
+  - [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
 - Classes
   - [Component](https://github.com/GodotECS/godex/wiki/class_Component)
   - [DynamicQuery](https://github.com/GodotECS/godex/wiki/class_DynamicQuery)
