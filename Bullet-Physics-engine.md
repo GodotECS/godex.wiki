@@ -20,19 +20,15 @@ While deciding which version to chose, please keep in mind those disadvantages a
 
 ![ezgif com-video-to-gif(11)](https://user-images.githubusercontent.com/8342599/111618107-44b5f200-87e4-11eb-9bea-97d1cf829360.gif)
 
-**Sample project:** [GodexPhysics_PR1.zip](https://github.com/GodotECS/godex/files/6163592/GodexPhysics_PR1.zip)
-
 # Features
-The Bullet Physics ECS version has many features, that are listed below, but before let's list all the [Databags](https://github.com/GodotECS/godex/wiki/Glossary#Databag) and [Components](https://github.com/GodotECS/godex/wiki/Glossary#component) it provides.
+The Bullet Physics ECS version has many features, listed below:
 
 - [Physics Space](https://github.com/GodotECS/godex/wiki/Space-Bullet-Physics-engine)
 - [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
 - [Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
 
 
-### Multiple Spaces
-Bullet physics ECS version, supports multiples physical worlds and those are stored inside the `BtSpaces` [Databags](https://github.com/GodotECS/godex/wiki/Glossary#Databag). The physical worlds are called _Spaces_. `BtSpaces` supports up to 4 _Spaces_. Each _Space_ simulates the dynamics of its own set of `PhysicalBodies`. Usually everything is done in the main world, but there are cases where have an additional _Space_, where to simulate something else, is a lot handy.
+# Sample Projects
 
-The [Component](https://github.com/GodotECS/godex/wiki/Glossary#component) `BtSpaceMark` is optional, and you can add it to an [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) to specify to which _Space_ that [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) is part. When the `BtSpaceMarker` is not specified, the [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) is put in the main _Space_.
-
-
+Here, a list of physics sample project:
+- Falling Box: [GodexPhysics_PR1.zip](https://github.com/GodotECS/godex/files/6163592/GodexPhysics_PR1.zip)
