@@ -25,19 +25,8 @@ While deciding which version to chose, please keep in mind those disadvantages a
 # Features
 The Bullet Physics ECS version has many features, that are listed below, but before let's list all the [Databags](https://github.com/GodotECS/godex/wiki/Glossary#Databag) and [Components](https://github.com/GodotECS/godex/wiki/Glossary#component) it provides.
 
-#### Databags
-- `BtSpaces`
-
-#### Components
-- `BtSpaceMark`
-- `BtRigidBody`
-- `BtShapeBox`
-- `BtShapeSphere`
-
-#### Systems
-- `BtBodyConfig`
-- `BtSpaceStep`
-- `BtBodySync`
+- [Physics Space](https://github.com/GodotECS/godex/wiki/Space-Bullet-Physics-engine)
+- [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
 
 
 ### Multiple Spaces
@@ -45,5 +34,4 @@ Bullet physics ECS version, supports multiples physical worlds and those are sto
 
 The [Component](https://github.com/GodotECS/godex/wiki/Glossary#component) `BtSpaceMark` is optional, and you can add it to an [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) to specify to which _Space_ that [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) is part. When the `BtSpaceMarker` is not specified, the [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) is put in the main _Space_.
 
-### RigidBody
-To add Physics to an [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity), you have to add the [component](https://github.com/GodotECS/godex/wiki/Glossary#Component) `BtRigidBody`. It has some properties like the `mass`, which doesn't need explanations, and the `mode`: `Dynamic`, `Character`, `Static`, `Kinematic`. The 
+
