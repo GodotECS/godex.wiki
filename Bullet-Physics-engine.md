@@ -3,6 +3,22 @@
 > This is a work in progress feature that was published to give the possibility to early test it.
 > Any feedback / bug report is welcome but keep in mind that this is subject to changes according to the received feedbacks. 
 
+![ezgif com-video-to-gif(11)](https://user-images.githubusercontent.com/8342599/111618107-44b5f200-87e4-11eb-9bea-97d1cf829360.gif)
+
+The Bullet Physics ECS version has many features, listed below:
+
+- [Physics Space](https://github.com/GodotECS/godex/wiki/Space-Bullet-Physics-engine)
+- [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
+- [Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
+- [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
+
+
+### Sample Projects
+
+Here, a list of physics sample project:
+- Falling Box: [GodexPhysics_PR1.zip](https://github.com/GodotECS/godex/files/6163592/GodexPhysics_PR1.zip)
+
+# Physics Server or Godex physics
 With Godex you can use the Godot `PhysicsServer`, but if you need to interact with the physics engine in a more ECS friendly way you can use the [Bullet physics](https://github.com/bulletphysics/bullet3) ECS version provided by Godex.
 
 To chose which version to use, you should consider the following
@@ -18,18 +34,3 @@ To chose which version to use, you should consider the following
 
 While deciding which version to chose, please keep in mind those disadvantages and advantages and chose accordingly.
 
-![ezgif com-video-to-gif(11)](https://user-images.githubusercontent.com/8342599/111618107-44b5f200-87e4-11eb-9bea-97d1cf829360.gif)
-
-# Features
-The Bullet Physics ECS version has many features, listed below:
-
-- [Physics Space](https://github.com/GodotECS/godex/wiki/Space-Bullet-Physics-engine)
-- [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
-- [Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
-- [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
-
-
-# Sample Projects
-
-Here, a list of physics sample project:
-- Falling Box: [GodexPhysics_PR1.zip](https://github.com/GodotECS/godex/files/6163592/GodexPhysics_PR1.zip)
