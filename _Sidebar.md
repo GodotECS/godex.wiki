@@ -12,6 +12,7 @@
 - [Bullet Physics Engine](https://github.com/GodotECS/godex/wiki/Bullet-Physics-engine)
   - [Physics Space](https://github.com/GodotECS/godex/wiki/Space-Bullet-Physics-engine)
   - [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
+  - [Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
 - Classes
   - [Component](https://github.com/GodotECS/godex/wiki/class_Component)
   - [DynamicQuery](https://github.com/GodotECS/godex/wiki/class_DynamicQuery)
