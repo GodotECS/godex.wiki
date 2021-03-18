@@ -1,3 +1,8 @@
+> ⚠️ 🔥 **DISCLAIMER** 🔥 ⚠️
+>
+> This is a work in progress feature that was published to give the possibility to early test it.
+> Any feedback / bug report is welcome but keep in mind that this is subject to changes according to the received feedbacks. 
+
 With Godex you can use the Godot `PhysicsServer`, but if you need to interact with the physics engine in a more ECS friendly way you can use the [Bullet physics](https://github.com/bulletphysics/bullet3) ECS version provided by Godex.
 
 To chose which version to use, you should consider the following
