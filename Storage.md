@@ -50,3 +50,7 @@ struct BtRigidShape {
 > 📝 The `SharedSteadyStorage` uses the `SID` (shared component id) parameter, to reference the component.
 
 > 💡 The memory is handled and organized by Godex, so operate on this component is safe and efficient.
+
+This feature is followed by an in editor UI, that allow to handle the shared component as usually it's done in Godot:
+
+![ezgif com-video-to-gif(12)](https://user-images.githubusercontent.com/8342599/111906174-9ada9d80-8a4f-11eb-9d05-abdd12cb6982.gif)
