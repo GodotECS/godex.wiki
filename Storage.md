@@ -1,7 +1,7 @@
 - [Storage](https://github.com/GodotECS/godex/wiki/Storage#storage)
 - [In editor storage config](https://github.com/GodotECS/godex/wiki/Storage#in-editor-storage-config)
-- [Steady storage](https://github.com/GodotECS/godex/wiki/Storage#steadystorage)
-- [Shared Steady storage](https://github.com/GodotECS/godex/wiki/Storage#sharedsteadystorage)
+- [Steady storage](https://github.com/GodotECS/godex/wiki/Storage#steady-storage)
+- [Shared Steady storage](https://github.com/GodotECS/godex/wiki/Storage#shared-steady-storage)
 
 # Storage
 In Godex all the data, like the [components](https://github.com/GodotECS/godex/wiki/Glossary#component) and the [databags](https://github.com/GodotECS/godex/wiki/Glossary#Databag) are stored inside the [World](https://github.com/GodotECS/godex/wiki/Glossary#World). The [World](https://github.com/GodotECS/godex/wiki/Glossary#World) organize and stores the [components](https://github.com/GodotECS/godex/wiki/Glossary#component) inside the [storage](https://github.com/GodotECS/godex/wiki/Glossary#storage); it has one storage per component type.
