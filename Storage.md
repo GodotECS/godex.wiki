@@ -20,7 +20,7 @@ Godex supports in editor storage config, so you can customize, per each componen
 
 
 # Steady storage
-The `SteadyStorage` main peculiarity is that the memory address of a [component](https://github.com/GodotECS/godex/wiki/Glossary#component) never changes. When integrating a library, this is a lot useful because it's possible to store the library objects in an alligned piece of memory that is fully compatible to ECS rules: _even if the library is not ECS friendly_.
+The `SteadyStorage` main peculiarity is that the memory address of a [component](https://github.com/GodotECS/godex/wiki/Glossary#component) never changes. When integrating a library, this is a lot useful because it's possible to store the library objects directly inside a [component](https://github.com/GodotECS/godex/wiki/Glossary#component), so it will follow all the ECS rules: _even if the library is not ECS friendly_.
 
 For example, `btRigidBody` is an _object_ of [Bullet Physics](https://github.com/bulletphysics/bullet3) that represent a RigidBody. Usually you create it using `new btRigidBody`: however, this would allocate the object somewhere in the memory. Thanks to this storage, I can allocate directly inside a component, in this way:
 ```c++
@@ -31,7 +31,22 @@ struct BtRigidBody {
 };
 ```
 
-The `RigidBodies` are now allocated near each other, but however the library will be easily usable in ECS since now it's running under the ECS rules.
+The `RigidBodies` are now allocated near each other. Also, the library is now integrated in an ECS friendly way, so easily usable.
+
+> 💡 Notice, thanks to the nature of ECS, the library is naturally decoupled from the rest of the Engine, but however directly used. Taking the best of both worlds, the boilerplate code is minimized.
 
 ## Shared Steady storage
-The `SharedSteadyStorage` is really useful when you need that a component is shared between multiple 
+The `SharedSteadyStorage` is the little brother of _SteadyStorage_. It has the additional feature that allow to share the same component between multiple `Entities`.
+
+For example, many _RigidBody_ in [Bullet Physics](https://github.com/bulletphysics/bullet3) can share the exact same _Shape_. Here in Godex we use this storage to allow it, so we have the following component, that can be shared between multiple Entities.
+```c++
+struct BtRigidShape {
+	COMPONENT(BtRigidShape, SharedSteadyStorage)
+
+	btCollisionShape shape;
+};
+```
+
+> 📝 The `SharedSteadyStorage` uses the `SID` (shared component id) parameter, to reference the component.
+
+> 💡 The memory is handled and organized by Godex, so operate on this component is safe and efficient.
