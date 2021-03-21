@@ -35,6 +35,8 @@ The `RigidBodies` are now allocated near each other. Also, the library is now in
 
 > 💡 Notice, thanks to the nature of ECS, the library is naturally decoupled from the rest of the Engine, but however directly used. Taking the best of both worlds, the boilerplate code is minimized.
 
+> ⭐ This storage is also useful when you have to deal with big sized object, like images, audio files, etc... In all these case where the used memory is so big, you can use this storage to avoid memory movements.
+
 ## Shared Steady storage
 The `SharedSteadyStorage` is the little brother of _SteadyStorage_. It has the additional feature that allow to share the same component between multiple `Entities`.
 
