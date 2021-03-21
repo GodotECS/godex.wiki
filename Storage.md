@@ -8,6 +8,24 @@ There are different storage type, each with a different behavior, and it's possi
 - **SteadyStorage** This storage allocates a pool of memory, that it uses to store its [components](https://github.com/GodotECS/godex/wiki/Glossary#component). The peculiarity of this storage is that once a component is created, its memory address never change until it's freed. Extraordinary useful to integrate non ECS libraries.
 - **SharedSteadyStorage** This storage has the same properties of the _SteadyStorage_, but allow to share the same [component](https://github.com/GodotECS/godex/wiki/Glossary#component) between many entities. Extraordinary useful to integrate non ECS libraries.
 
-TODO talk about in editor configuration
+## In editor storage config
+Godex supports in editor storage config, so you can customize, per each component, exactly how the storage behaves:
+![ezgif com-video-to-gif(8)](https://user-images.githubusercontent.com/8342599/111907413-77b2ec80-8a55-11eb-8cce-73253aadbba6.gif)
 
-TODO describe the storages
+
+## SteadyStorage
+The `SteadyStorage` main peculiarity is that the memory address of a [component](https://github.com/GodotECS/godex/wiki/Glossary#component) never changes. When integrating a library, this is a lot useful because it's possible to store the library objects in an alligned piece of memory that is fully compatible to ECS rules: _even if the library is not ECS friendly_.
+
+For example, `btRigidBody` is an _object_ of [Bullet Physics](https://github.com/bulletphysics/bullet3) that represent a RigidBody. Usually you create it using `new btRigidBody`: however, this would allocate the object somewhere in the memory. Thanks to this storage, I can allocate directly inside a component, in this way:
+```c++
+struct BtRigidBody {
+	COMPONENT(BtRigidBody, SteadyStorage)
+
+	btRigidBody body = btRigidBody(mass, nullptr, nullptr, btVector3(0.0, 0.0, 0.0));
+};
+```
+
+The `RigidBodies` are now allocated near each other, but however the library will be easily usable in ECS since now it's running under the ECS rules.
+
+## SharedSteadyStorage
+The `SharedSteadyStorage` is really useful when you need that a component is shared between multiple 
