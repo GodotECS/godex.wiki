@@ -1,9 +1,9 @@
 > ⚠️ 🔥 **DISCLAIMER** 🔥 ⚠️
 >
 > This is a work in progress feature that was published to give the possibility to early test it.
-> Any feedback / bug report is welcome but keep in mind that this is subject to changes according to the received feedbacks. 
+> Any feedback / bug report is welcome but keep in mind that this is subject to changes according to the received feedbacks.
 
-![ezgif com-video-to-gif(11)](https://user-images.githubusercontent.com/8342599/111618107-44b5f200-87e4-11eb-9bea-97d1cf829360.gif)
+![ezgif com-video-to-gif(13)](https://user-images.githubusercontent.com/8342599/111980728-ffa4ff00-8b06-11eb-9fd5-a5a64789af8f.gif)
 
 You can start explore the Godex physics by visiting:
 
@@ -16,6 +16,7 @@ You can start explore the Godex physics by visiting:
 
 Here, a list of physics sample project:
 - Falling Box: [GodexPhysics_PR2.zip](https://github.com/GodotECS/godex/files/6180335/GodexPhysics_PR2.zip)
+- Cubes waterfall: [cubes_waterfall.zip](https://github.com/GodotECS/godex/files/6181648/cubes_waterfall.zip)
 
 ----
 
