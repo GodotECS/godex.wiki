@@ -15,7 +15,7 @@ You can start explore the Godex physics by visiting:
 ### Sample Projects
 
 Here, a list of physics sample project:
-- Falling Box: [GodexPhysics_PR1.zip](https://github.com/GodotECS/godex/files/6163592/GodexPhysics_PR1.zip)
+- Falling Box: [GodexPhysics_PR2.zip](https://github.com/GodotECS/godex/files/6180335/GodexPhysics_PR2.zip)
 
 ----
 
