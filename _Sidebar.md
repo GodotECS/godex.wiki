@@ -4,6 +4,7 @@
   - [Setup](https://github.com/GodotECS/godex/wiki/Setup)
   - [Create a new project](https://github.com/GodotECS/godex/wiki/Create-a-new-Godex-Project)
   - [Godot with Godex](https://github.com/GodotECS/godex/wiki/Godot-with-Godex)
+  - [Example Projects](https://github.com/GodotECS/godex/wiki/Example-Projects)
 - [Concepts](https://github.com/GodotECS/godex/wiki/Concepts)
   - [Why Entity2D and Entity3D](https://github.com/GodotECS/godex/wiki/Why-Entity2D-and-Entity3D)
   - [Storage](https://github.com/GodotECS/godex/wiki/Storage)
