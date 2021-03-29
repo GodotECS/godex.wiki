@@ -12,12 +12,6 @@ You can start explore the Godex physics by visiting:
 - [Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
 - [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
 
-### Sample Projects
-
-Here, a list of physics sample project:
-- Falling Box: [GodexPhysics_PR2.zip](https://github.com/GodotECS/godex/files/6180335/GodexPhysics_PR2.zip)
-- Cubes waterfall: [cubes_waterfall.zip](https://github.com/GodotECS/godex/files/6181648/cubes_waterfall.zip)
-
 ----
 
 # Physics Server or Godex physics
