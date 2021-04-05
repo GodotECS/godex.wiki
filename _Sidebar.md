@@ -10,7 +10,7 @@
   - [Storage](https://github.com/GodotECS/godex/wiki/Storage)
   - [Query](https://github.com/GodotECS/godex/wiki/Query)
   - [Hierarchy](https://github.com/GodotECS/godex/wiki/Hierarchy)
-  - [Instigator](https://github.com/GodotECS/godex/wiki/Instigator)
+  - [Spawner](https://github.com/GodotECS/godex/wiki/Spawner)
 - [Godot & Godex communication](https://github.com/GodotECS/godex/wiki/Godex-and-Godot-communication)
 - [Bullet Physics Engine](https://github.com/GodotECS/godex/wiki/Bullet-Physics-engine)
   - [Physics Space](https://github.com/GodotECS/godex/wiki/Space-Bullet-Physics-engine)
