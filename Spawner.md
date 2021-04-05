@@ -9,5 +9,8 @@ When a [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Phy
 > 
 > Your bonfire Area is marked to insert the **Damage** event component to anything that overlaps.
 
-The Area can add any [component](https://github.com/GodotECS/godex/wiki/Glossary#Component), even the one created by the user (like the **Damage** component), but the [system](https://github.com/GodotECS/godex/wiki/Glossary#System) that handles this mechanism is implemented by the Engine that can't know the components the user will add.
+The Area can add any [component](https://github.com/GodotECS/godex/wiki/Glossary#Component), even the one created by the user (_like the Damage component_), but the [system](https://github.com/GodotECS/godex/wiki/Glossary#System) that handles this mechanism is implemented by the Engine **that can't know the components the user will add**.
 
+Godex is multi-threaded, and would be extremely sub optimal if this mechanism would fetch the [storages](https://github.com/GodotECS/godex/wiki/Glossary#Storage) directly from the [world](https://github.com/GodotECS/godex/wiki/Glossary#World), since all the other threads should wait for it to finish. To avoid this situation, the overlap mechanism uses the `OverlapEventSpawner`, that will take care to fetch only the related [components](https://github.com/GodotECS/godex/wiki/Glossary#Component).
+
+# Syntax
