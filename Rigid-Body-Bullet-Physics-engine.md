@@ -4,6 +4,8 @@
 > Any feedback / bug report is welcome but keep in mind that this is subject to changes according to the received feedbacks. 
 
 You can add physical properties to an [Entity](https://github.com/GodotECS/godex/wiki/Glossary#entity) by using the [component](https://github.com/GodotECS/godex/wiki/Glossary#Component) `BtRigidBody`. It has some properties like:
+- The **Layer** Identifies the object type.
+- The **Mask** Identifies the objects it want to collide with.
 - The **Mass**
 - The **Mode**
   - _Dynamic_: Physics simulation.
