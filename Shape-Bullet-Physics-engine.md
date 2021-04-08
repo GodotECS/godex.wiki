@@ -8,6 +8,10 @@ The Rigid Shape is a [component](https://github.com/GodotECS/godex/wiki/Glossary
 We have the following shapes:
 - `BtShapeBox`: Box shape, can be extended along their axis to form any cuboid shape.
 - `BtShapeSphere`: Sphere with customizable radius.
-- Other shapes are WIP.
+- `BtShapeCapsule`: Capsule with customizable radius and height.
+- `BtShapeCylinder`: Cylinder with customizable radius and height.
+- `BtShapeCone`: Cone with customizable base radius and height.
+- `BtShapeConvex`: Convex shape made by a set of cloud points that form a shape without holes.
+- `BtShapeTrimesh`: Trimesh shape made of triangles. This shape can have holes and it's used when Concave shapes are needed.
 
 ➡️ Next chapter: [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
