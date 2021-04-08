@@ -12,6 +12,6 @@ We have the following shapes:
 - `BtShapeCylinder`: Cylinder with customizable radius and height.
 - `BtShapeCone`: Cone with customizable base radius and height.
 - `BtShapeConvex`: Convex shape made by a set of cloud points that form a shape without holes.
-- `BtShapeTrimesh`: Trimesh shape made of triangles. This shape can have holes and it's used when Concave shapes are needed.
+- `BtShapeTrimesh`: Trimesh shape made of triangles. This shape can have holes, and it's used when Concave shapes are needed.
 
 ➡️ Next chapter: [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
