@@ -5,7 +5,7 @@
 
 As any other mechanism in Godex, you need to add the proper [Systems](https://github.com/GodotECS/godex/wiki/Glossary#System) to make it work. If you are already familiar with [Physics System Dispatcher](https://github.com/GodotECS/godex/wiki/Godot-with-Godex#setup-godex-to-work-with-godot) understand how to setup the following [Systems](https://github.com/GodotECS/godex/wiki/Glossary#System) is easy.
 
-![Screenshot from 2021-03-18 13-11-07](https://user-images.githubusercontent.com/8342599/111624017-6f577900-87eb-11eb-87b0-b6bee8ee7de9.png)
+![Screenshot from 2021-04-08 08-30-32](https://user-images.githubusercontent.com/8342599/113978817-b7931580-9844-11eb-81d6-2c14d054efcc.png)
 
 ### BtBodyConfig
 `BtBodyConfig` is the first [System](https://github.com/GodotECS/godex/wiki/Glossary#System) you have to add, inside the **Physics sub pipeline**.
