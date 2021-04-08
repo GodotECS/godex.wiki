@@ -20,6 +20,6 @@ To create a Rigid Body you need to create a new [Entity](https://github.com/Godo
 - [Rigid Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
 - Mesh (Used to visualize it)
 
-In addition you need to set the [Systems](https://github.com/GodotECS/godex/wiki/Glossary#system), though first let's quickly read about [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine).
+In addition you need to set the [bullet Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine), though first let's quickly read about [Area](https://github.com/GodotECS/godex/wiki/Area-Bullet-Physics-engine).
 
-➡️ Next chapter [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
+➡️ Next chapter [Area](https://github.com/GodotECS/godex/wiki/Area-Bullet-Physics-engine)
