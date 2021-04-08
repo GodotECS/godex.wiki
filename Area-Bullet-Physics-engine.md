@@ -3,7 +3,7 @@
 > This is a work in progress feature that was published to give the possibility to early test it.
 > Any feedback / bug report is welcome but keep in mind that this is subject to changes according to the received feedbacks.
 
-The Areas in games are useful to create triggers, that can be used to create mechanics like the bonfire damage system that deplete the health when the Character walks in; allow to detect the Character reached a new region, so it's possible to play a new song; to know when the ball, in the pinball game, touches a spring; etc...
+The Areas in games are useful to create triggers, that can be used to create mechanics like the bonfire damage system that deplete the health when the Character walks in; allow to detect the Character region pass, so it's possible to play a new song; to know when the ball, in the pinball game, touches a spring; etc...
 
 ![ezgif com-video-to-gif(15)](https://user-images.githubusercontent.com/8342599/113919972-7bc86380-97e4-11eb-8c0d-5b642dc5ac62.gif)
 
@@ -13,9 +13,9 @@ In Godex Bullet Physics is possible to create an area by adding the `BtArea` [co
 The area has a handy mechanism to emit the overlap event: Whenever the Area enters in contact with a [RigidBody](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine), or an Area, **the area attaches a component to the overlap body**.
 
 Imagine you have a bonfire 🔥, and the Character takes damage when it walks in 🤕.
-You can use an Area to detect when the Character enters the bonfire, so you can setup the Area to attach the `Damage` component directly when the overlap occurs. The health will be depleted by the `DamageSystem`, you already created while implementing the weapons. So with 0 additional code, leveraging the Area overlap mechanism, you made the bonfire inflict damages.
+You can use an Area to detect when the Character enters the bonfire, so you can setup the Area to attach the `Damage` component directly when the overlap occurs. The health will be depleted by the `DamageSystem`, you already created while implementing the weapons. So, with 0 additional code, leveraging the Area overlap mechanism, you made the bonfire inflict damages.
 
-However, you may have different scenarios, but fortunately we can fine tune how the Area emits the signal.
+However, you may have different scenarios, but fortunately we can fine tune how the Area emits the event.
 
 ![Screenshot from 2021-04-07 21-27-42](https://user-images.githubusercontent.com/8342599/113922915-2db55f00-97e8-11eb-8cac-36d822427faf.png)
 
@@ -38,6 +38,21 @@ The `Overlap Data` is a dictionary, that the spawner will use to initialize the 
 
 ![Screenshot from 2021-04-07 21-27-55](https://user-images.githubusercontent.com/8342599/113925605-84706800-97eb-11eb-9c85-3635af47b146.png)
 
-We may need to know the Area the Character is overlapping, for example to change the bonfire colour. we can use the special keyword `@entity_id` as value; such keyword will be replaced with the actual `EntityID` of the Area (as long as the receiver variable is of type `integer`).
+We may need to know the Area `EntityID` the Character is overlapping, for example to change the bonfire colour. We can use the special keyword `@entity_id` as value; such keyword will be replaced with the actual `EntityID` of the Area (as long as the receiver variable is of type `integer`).
 
 If you need to know the transform: You can define the keyword `@transform`, and once again it will set the Area transform (as long as the receiver variable is of type `Transform`).
+
+The keywords prefixed by `@` (like the above `@entity_id` & `@transform`) are a good way to save us the need to write a system that extracts those info.
+
+## Create an Area
+To create an Area you need to create a new [Entity](https://github.com/GodotECS/godex/wiki/Glossary#Entity) and add the [Components](https://github.com/GodotECS/godex/wiki/Glossary#component):
+- TransformComponent
+- BtArea
+- BtRigidShape
+- Mesh (Used to visualize it)
+
+In addition you need to set the [bullet Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine), though first let's quickly read about [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine).
+
+➡️ Next chapter [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
+
+In addition you need to set the Systems, though first let's quickly read about Shapes.
