@@ -101,6 +101,9 @@ The `Storage` is the memory class used to store the components. There are differ
 # BatchStorage
 Exactly like the `Storage` but allow to store more entries of the same `Compnent` per `Entity`. For example, you can have an `Entity` with more `Damage` component.
 
+# Batch Component
+The **Batch Component** is a component that is using a `BatchStorage`, so each system can have more entries of those components.
+
 # Batch
 The `Batch` is a filter that can be used with the `Query` to give access to the `Component`s stored in batches.
 
