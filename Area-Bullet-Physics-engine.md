@@ -54,5 +54,3 @@ To create an Area you need to create a new [Entity](https://github.com/GodotECS/
 In addition you need to set the [Bullet Physics Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine), though first let's quickly read about [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine).
 
 ➡️ Next chapter [Shapes](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
-
-In addition you need to set the Systems, though first let's quickly read about Shapes.
