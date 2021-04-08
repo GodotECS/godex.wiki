@@ -10,6 +10,7 @@ This page is a collection of keywords used in **Godex**.
 - [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery)
 - [Storage](https://github.com/GodotECS/godex/wiki/Glossary#Storage)
 - [BatchStorage](https://github.com/GodotECS/godex/wiki/Glossary#BatchStorage)
+- [Batch Component](https://github.com/GodotECS/godex/wiki/Glossary#batch-component)
 - [Batch](https://github.com/GodotECS/godex/wiki/Glossary#Batch)
 - [EventComponent](https://github.com/GodotECS/godex/wiki/Glossary#EventComponent)
 
