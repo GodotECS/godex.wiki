@@ -17,8 +17,8 @@
   - [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
   - [Area](https://github.com/GodotECS/godex/wiki/Area-Bullet-Physics-engine)
   - [Shape](https://github.com/GodotECS/godex/wiki/Shape-Bullet-Physics-engine)
-  - [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
   - [Forces & Impulses](https://github.com/GodotECS/godex/wiki/Forces-and-Impulses-Bullet-Physics-engine)
+  - [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
 - Classes
   - [Component](https://github.com/GodotECS/godex/wiki/class_Component)
   - [DynamicQuery](https://github.com/GodotECS/godex/wiki/class_DynamicQuery)
