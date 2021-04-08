@@ -14,4 +14,4 @@ We have the following shapes:
 - `BtShapeConvex`: Convex shape made by a set of cloud points that form a shape without holes.
 - `BtShapeTrimesh`: Trimesh shape made of triangles. This shape can have holes, and it's used when Concave shapes are needed.
 
-➡️ Next chapter: [Systems](https://github.com/GodotECS/godex/wiki/Systems-Bullet-Physics-engine)
+➡️ Next chapter: [Forces & Impulses](https://github.com/GodotECS/godex/wiki/Forces-and-Impulses-Bullet-Physics-engine)
