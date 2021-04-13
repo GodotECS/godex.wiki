@@ -77,7 +77,7 @@ Entity                Velocity(0,  1,   0)
      |- Entity 3      Velocity(1,  0,   0)
          |- Entity 4  Velocity(0,  0,  -5)
 ```
-You can download the example project here: ⬇️ [HierarchyExample.zip](https://github.com/GodotECS/godex/files/5939138/HierarchyExample.zip)
+You can download the example project [here ⬇️](https://github.com/GodotECS/godex/wiki/Example-Projects#hierarchical-transform)
 
 # Deepening
 The parenting mechanism is a really useful tool especially if you need to compose a level, a UI, or you have to build a complex hierarchy set-up, the aggregation is static, or there are few unique entities.
