@@ -1,0 +1,69 @@
+When working with Godex, you may want your level uses the entities. Using the following script, is possible to import a map an use the Godex Entities.
+
+To do that, you have to set the below script as PostImport Script, as shown here:
+
+![Screenshot from 2021-04-15 19-11-16](https://user-images.githubusercontent.com/8342599/114910777-958a2c00-9e1e-11eb-824e-3b99e34b8268.png)
+
+```gdscript
+## License MIT
+
+@tool
+extends EditorScenePostImport
+
+
+var materials: Dictionary = {}
+
+
+func post_import(scene):
+	## Process the scene
+	var godex_version = convert_scene_to_godex(scene)
+	return godex_version
+
+
+func convert_scene_to_godex(scene_root):
+	if scene_root == null:
+		return
+
+	var godex_scene_root = null
+
+	if scene_root is Node2D:
+		godex_scene_root = Entity2D.new()
+	else:
+		godex_scene_root = Entity3D.new()
+
+	var root = godex_scene_root
+	convert_to_godex(scene_root, godex_scene_root, root)
+
+	return godex_scene_root
+
+
+func convert_to_godex(node, godex_node, root):
+	if node == null or godex_node == null:
+		return
+
+	# Convert the child to Godex
+	for child in node.get_children():
+		var gchild = null
+		if child is Node2D:
+			gchild = Entity2D.new()
+		else:
+			gchild = Entity3D.new()
+
+		godex_node.add_child(gchild)
+		gchild.set_owner(root)
+		convert_to_godex(child, gchild, root)
+
+	# Now convert this node to Godex
+	# Set the name
+	godex_node.name = node.name
+	# Add the child, so the Hierarchy transformation is resolved
+	godex_node.add_component("Child")
+
+	if node is Node3D:
+		# Set transform
+		godex_node.add_component("TransformComponent", {"transform": node.get_transform()})
+
+		if node is MeshInstance3D:
+			# Set the mesh
+			godex_node.add_component("MeshComponent", {"mesh": node.mesh})
+```
