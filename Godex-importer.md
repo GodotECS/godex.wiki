@@ -1,6 +1,6 @@
-When working with Godex, you may want your level uses the entities. Using the following script, is possible to import a map an use the Godex Entities.
+When working with Godex, you may want your level uses the entities. Using the following script, it's possible to import a map and use the Godex Entities.
 
-To do that, you have to set the below script as PostImport Script, as shown here:
+To do that, you have to set the below script as **Post Import Script**, as shown here:
 
 ![Screenshot from 2021-04-15 19-11-16](https://user-images.githubusercontent.com/8342599/114910777-958a2c00-9e1e-11eb-824e-3b99e34b8268.png)
 
@@ -9,9 +9,6 @@ To do that, you have to set the below script as PostImport Script, as shown here
 
 @tool
 extends EditorScenePostImport
-
-
-var materials: Dictionary = {}
 
 
 func post_import(scene):
