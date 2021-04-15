@@ -4,6 +4,10 @@ To do that, you have to set the below script as **Post Import Script**, as shown
 
 ![Screenshot from 2021-04-15 19-11-16](https://user-images.githubusercontent.com/8342599/114910777-958a2c00-9e1e-11eb-824e-3b99e34b8268.png)
 
+This is the result:
+
+![Screenshot from 2021-04-15 18-48-40](https://user-images.githubusercontent.com/8342599/114912197-ff570580-9e1f-11eb-91e8-5409150b40d8.png)
+
 ```gdscript
 ## License MIT
 
