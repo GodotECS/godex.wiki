@@ -12,6 +12,7 @@
   - [Hierarchy](https://github.com/GodotECS/godex/wiki/Hierarchy)
   - [Spawner](https://github.com/GodotECS/godex/wiki/Spawner)
 - [Godot & Godex communication](https://github.com/GodotECS/godex/wiki/Godex-and-Godot-communication)
+- [Godex Importer](https://github.com/GodotECS/godex/wiki/Godex-importer)
 - [Bullet Physics Engine](https://github.com/GodotECS/godex/wiki/Bullet-Physics-engine)
   - [Physics Space](https://github.com/GodotECS/godex/wiki/Space-Bullet-Physics-engine)
   - [Rigid Body](https://github.com/GodotECS/godex/wiki/Rigid-Body-Bullet-Physics-engine)
