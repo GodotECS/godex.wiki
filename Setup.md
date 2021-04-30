@@ -14,7 +14,7 @@ In the following steps I'll use `git submodule` but you can simply copy __./gode
 cd ./your/workspace/dir
 git clone https://github.com/godotengine/godot
 ```
-**Note:** The tested Godot version is `master` `81fc9fa1dc9162cb50e77ab5f7d7085eb3c4bc9e`, please open an issue if the current master is not working or doesn't compile.
+**Note:** The tested Godot version is `master` `28f56e2cbf03a164741f2eade17f9515f887482c`, please open an issue if the current master is not working or doesn't compile.
 
 ### Step 2, clone Godex.
 Within your _just cloned Godot_ directory, let's add _Godex_ as sub module.
