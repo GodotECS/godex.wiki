@@ -6,7 +6,7 @@ We may want to use Godex only for the Gameplay logic, but still use Godot nodes 
 - Fetching the nodes from a System, and directly mutating these.
 - Fetching the godex data using a [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery) from a script.
 
-### SceneTree manipulation from a System
+## SceneTree manipulation from a System
 One way to send information to Godot nodes, is to fetch the node and set the data directly. You can fetch the node within a [System](https://github.com/GodotECS/godex/wiki/Glossary#System), using the databag [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12).
 
 ```c++
@@ -46,7 +46,9 @@ func _for_each(scene_tree, character, movement, health):
 
 > ⭐ Note, it's safe mutate the `SceneTree` directly from a `System`, because the `System`s that fetch the [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12) are always executed in single thread.
 
-### Read from Godex
+> ✍️ Of course you can also extract information from a node and populate a component.
+
+## Read from Godex
 Within a normal script, we can extract the data from the godex [World](https://github.com/GodotECS/godex/wiki/Glossary#World), and so update the nodes. This is done thanks to the [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
 
 Inside the `_process()` function, of the **AnimationPlayer.gd** attached to the `AnimationPlayer` node, we can have the following code:
