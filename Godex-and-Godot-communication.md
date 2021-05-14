@@ -2,10 +2,9 @@ The power of Godex is that it's Godot baked, and in other words it's possible to
 
 > ⭐ Before to continue, it's advised to read [this article](https://github.com/GodotECS/godex/wiki/Godot-with-Godex) where it's explained how Godot and Godex can stay in the same project.
 
-The game I'm working on is called Wander, and the idea is to code the game play using Godex ECS, while use the Godot Nodes to code the Character animations. As you can imagine, the Character animations a lot depends on the gameplay mechanics:
-- If the Character jumps, the jump animation must play.
-- If the Character is stunned, the stun animation should play.
-- ...
+We may want to use Godex only for the Gameplay logic, but still use Godot nodes like the animation player, the great UI nodes, the particles, etc.. There are two ways to do that:
+- Fetching the nodes from a System, and directly mutating them.
+- Fetching the godex data using a [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery) from a script.
 
 ### SceneTree manipulation from a System
 One way to send information to Godot nodes, is fetch the node and set the data directly. You can fetch the node within a [System](https://github.com/GodotECS/godex/wiki/Glossary#System), using the databag [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12).
