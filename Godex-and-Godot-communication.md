@@ -137,8 +137,6 @@ func _on_Area3D_body_entered(body):
 Each time a new Character enters the `Area`, this script uses the [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery) to fetch the entity and subtract 10 points of health (note `health_comp.health -= 10;`).
 
 ### Conclusion
-If you need to use a Godot only feature, or for any reason you need to exchange data between Godot and Godex, _Read_ and _Write_ data from the Godex `World` using a normal Godot script is possible and easy thanks to [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
-
-The advantage of this setup is that I can decide to use Godot or Godex depending on the functionality to implement. The hidden advantage is that the features remain pretty well separated. Even if some features are integrated using the `Node` mechanism, since they depend on Godex, it's unlikely that the final code will bloat.
+If you need to use a Godot feature, or if for any reason you need to exchange data between Godot and Godex: You can use the presented mechanism. You can choose the best tool you need depending on the feature you have to implement!
 
 I hope it was helpful, if you have any question, or you want to go more in depth, join the community on [discord](https://discord.gg/EFmWpf869q) ✌️.
