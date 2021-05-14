@@ -3,7 +3,7 @@ The power of Godex is that it's Godot baked, and in other words it's possible to
 > ⭐ Before to continue, it's advised to read [this article](https://github.com/GodotECS/godex/wiki/Godot-with-Godex) where it's explained how Godot and Godex can stay in the same project.
 
 We may want to use Godex only for the Gameplay logic, but still use Godot nodes like the animation player, the great UI nodes, the particles, etc.. There are two ways to do that:
-- Fetching the nodes from a System, and directly mutating them.
+- Fetching the nodes from a System, and directly mutating these.
 - Fetching the godex data using a [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery) from a script.
 
 ### SceneTree manipulation from a System
