@@ -7,8 +7,49 @@ The game I'm working on is called Wander, and the idea is to code the game play 
 - If the Character is stunned, the stun animation should play.
 - ...
 
+### SceneTree manipulation from a System
+One way to send information to Godot nodes, is fetch the node and set the data directly. You can fetch the node within a [System](https://github.com/GodotECS/godex/wiki/Glossary#System), using the databag [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12).
+
+```c++
+void update_character_nodes(SceneTreeDatabag* p_scene_tree, Query<MyCharacter, Movement, Health> p_query){
+  for(auto [character, movement, health] : p_query) {
+    Node* anim_node = p_scene_tree->get_node(character->animation_node_path);
+    anim_node->set("running_direction", movement->direction)
+    anim_node->set("running_speed", movement->speed)
+
+    Node* hud_node = p_scene_tree->get_node(character->health_hud_path);
+    hud_node->set("health", health->health);
+  }
+}
+```
+
+The above system `UpdateCharacterNodes`, takes care to propagate the character status to the Animation and update the health bar HUD.
+This mechanism is really convenient, because you can still use a System to update the SceneTree. However, you can also create new nodes, load a scene, remove a node; you have full control over the SceneTree directly within the system.
+
+This is the same system but in GDScript:
+```gdscript
+# VelocitySystem.gd
+extends System
+
+func _prepare():
+	with_databag(ECS.SceneTreeDatabag, MUTABLE)
+	with_component(ECS.MyCharacter, IMMUTABLE)
+	with_component(ECS.Movement, IMMUTABLE)
+	with_component(ECS.Health, IMMUTABLE)
+
+func _for_each(scene_tree, character, movement, health):
+	var anim_node = scene_tree.get_node(character.animation_node_path)
+	anim_node.running_direction = movement.direction
+	anim_node.running_speed = movement.speed
+
+	var hud_node = scene_tree.get_node(character.animation_node_path)
+	hud_node.health = health.health
+```
+
+> ⭐ Note, it's safe mutate the `SceneTree` directly from a `System`, because the `System`s that fetch the [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12) are always executed in single thread.
+
 ### Read from Godex
-So, we need a way to extract those info from the [World](https://github.com/GodotECS/godex/wiki/Glossary#World), and this is done via [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
+Instead of mutating the SceneTree from a system, we can extract the data from the [World](https://github.com/GodotECS/godex/wiki/Glossary#World) directly in a normal script, and so set the desired information. This is done thanks to the [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
 
 Inside the `_process()` function, of the **AnimationPlayer.gd** attached to the `AnimationPlayer` node, we can have the following code:
 ```gdscript
