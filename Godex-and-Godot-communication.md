@@ -7,7 +7,7 @@ We may want to use Godex only for the Gameplay logic, but still use Godot nodes 
 - Fetching the godex data using a [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery) from a script.
 
 ### SceneTree manipulation from a System
-One way to send information to Godot nodes, is fetch the node and set the data directly. You can fetch the node within a [System](https://github.com/GodotECS/godex/wiki/Glossary#System), using the databag [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12).
+One way to send information to Godot nodes, is to fetch the node and set the data directly. You can fetch the node within a [System](https://github.com/GodotECS/godex/wiki/Glossary#System), using the databag [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12).
 
 ```c++
 void update_character_nodes(SceneTreeDatabag* p_scene_tree, Query<MyCharacter, Movement, Health> p_query){
@@ -23,11 +23,10 @@ void update_character_nodes(SceneTreeDatabag* p_scene_tree, Query<MyCharacter, M
 ```
 
 The above system `UpdateCharacterNodes`, takes care to propagate the character status to the Animation and update the health bar HUD.
-This mechanism is really convenient, because you can still use a System to update the SceneTree. However, you can also create new nodes, load a scene, remove a node; you have full control over the SceneTree directly within the system.
+This mechanism is really convenient, because you can still use a System to update the `SceneTree`. You can also create new nodes, load a scene, remove a node; you have full control over the `SceneTree` directly within the system.
 
 This is the same system but in GDScript:
 ```gdscript
-# VelocitySystem.gd
 extends System
 
 func _prepare():
@@ -48,7 +47,7 @@ func _for_each(scene_tree, character, movement, health):
 > ⭐ Note, it's safe mutate the `SceneTree` directly from a `System`, because the `System`s that fetch the [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12) are always executed in single thread.
 
 ### Read from Godex
-Instead of mutating the SceneTree from a system, we can extract the data from the [World](https://github.com/GodotECS/godex/wiki/Glossary#World) directly in a normal script, and so set the desired information. This is done thanks to the [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
+Within a normal script, we can extract the data from the godex [World](https://github.com/GodotECS/godex/wiki/Glossary#World), and so update the nodes. This is done thanks to the [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
 
 Inside the `_process()` function, of the **AnimationPlayer.gd** attached to the `AnimationPlayer` node, we can have the following code:
 ```gdscript
@@ -93,6 +92,8 @@ func _process(delta: float):
 ```
 
 The above script, in our dear `_process()` function, extracts data from the Godex [World](https://github.com/GodotECS/godex/wiki/Glossary#World), and perform operation with it: which in this case is animate the Character.
+
+> 📝 The two presented solutions are complementary.  Choose the one that fits better you needs!
 
 ### Write to Godex
 Sometimes, we need to do the opposite operation, we have to bring information from Godot to Godex; this translates to write data inside the [World](https://github.com/GodotECS/godex/wiki/Glossary#World), that guess what, can also be done via [DynamicQuery](https://github.com/GodotECS/godex/wiki/Glossary#DynamicQuery).
