@@ -10,7 +10,7 @@
   - [Storage](https://github.com/GodotECS/godex/wiki/Storage)
   - [Query](https://github.com/GodotECS/godex/wiki/Query)
   - [Hierarchy](https://github.com/GodotECS/godex/wiki/Hierarchy)
-  - [Add and Remove Component from System](https://github.com/GodotECS/godex/wiki/Add-and-Remove-Component-from-System)
+  - [Add and Remove Component from Entity](https://github.com/GodotECS/godex/wiki/Add-and-Remove-Component-from-Entity)
     - [Spawner](https://github.com/GodotECS/godex/wiki/Spawner)
 - [Godot & Godex communication](https://github.com/GodotECS/godex/wiki/Godex-and-Godot-communication)
 - [Godex Importer](https://github.com/GodotECS/godex/wiki/Godex-importer)
