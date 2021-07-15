@@ -12,7 +12,7 @@ This page is a collection of keywords used in **Godex**.
 - [BatchStorage](https://github.com/GodotECS/godex/wiki/Glossary#BatchStorage)
 - [Batch Component](https://github.com/GodotECS/godex/wiki/Glossary#batch-component)
 - [Batch](https://github.com/GodotECS/godex/wiki/Glossary#Batch)
-- [EventComponent](https://github.com/GodotECS/godex/wiki/Glossary#EventComponent)
+- [Event](https://github.com/GodotECS/godex/wiki/Glossary#Event)
 
 # Entity
 An `Entity` is just a container of components, differently from an `Object` it doesn't have any behaviour or meaning; it can be anything, and its behaviour is driven by the assigned components.
@@ -108,14 +108,5 @@ The **Batch Component** is a component that is using a `BatchStorage`, so each s
 # Batch
 The `Batch` is a filter that can be used with the `Query` to give access to the `Component`s stored in batches.
 
-# EventComponent
-The `Event` is a `Component` and behaves exactly like it; however, at the end of each frame it's automatically destroyed. It's super useful to code one time messages or events.
-
-Useful to create mechanisms like:
-- The damage mechanics.
-- The healing mechanics.
-- The hit mechanics.
-- The enter/exit mechanics.
-- The button click mechanics.
-
-The `EventComponent` is usually stored inside a [Batch Storage](https://github.com/GodotECS/godex/wiki/Glossary#batchstorage), so is possible to accumulate them overtime.
+# Event
+The `Event` is a struct that contains some data, and usually it's emitted by one system and received by many systems. Each frame the previously created events are destroyed. (Here the full documentation)[https://github.com/GodotECS/godex/wiki/Events].
