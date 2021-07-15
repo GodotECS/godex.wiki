@@ -12,6 +12,7 @@
   - [Hierarchy](https://github.com/GodotECS/godex/wiki/Hierarchy)
   - [Add and Remove Component from Entity](https://github.com/GodotECS/godex/wiki/Add-and-Remove-Component-from-Entity)
     - [Spawner](https://github.com/GodotECS/godex/wiki/Spawner)
+  - [Events](https://github.com/GodotECS/godex/wiki/Events)
 - [Godot & Godex communication](https://github.com/GodotECS/godex/wiki/Godex-and-Godot-communication)
 - [Godex Importer](https://github.com/GodotECS/godex/wiki/Godex-importer)
 - [Bullet Physics Engine](https://github.com/GodotECS/godex/wiki/Bullet-Physics-engine)
