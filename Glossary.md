@@ -109,4 +109,4 @@ The **Batch Component** is a component that is using a `BatchStorage`, so each s
 The `Batch` is a filter that can be used with the `Query` to give access to the `Component`s stored in batches.
 
 # Event
-The `Event` is a struct that contains some data, and usually it's emitted by one system and received by many systems. Each frame the previously created events are destroyed. [Here the full documentation](https://github.com/GodotECS/godex/wiki/Events).
+The `Event` is a struct that contains some data, and usually it's emitted by one system and received by many systems. The `Event` disappear automatically each frame. Here the full [documentation](https://github.com/GodotECS/godex/wiki/Events).
