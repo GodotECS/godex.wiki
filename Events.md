@@ -1,3 +1,6 @@
+## How to create an Event in Godex - Youtube
+[![How to create an Event in Godex](https://img.youtube.com/vi/gp0PseAROy0/0.jpg)](https://www.youtube.com/watch?v=gp0PseAROy0)
+
 # Event
 
 The event is a concept that we use a lot in game dev, since it's a lot useful when something occurs: A character walks into a campfire and takes damage.
