@@ -1,5 +1,5 @@
-## How to create an Event in Godex - Youtube
-[![How to create an Event in Godex](https://img.youtube.com/vi/gp0PseAROy0/0.jpg)](https://www.youtube.com/watch?v=gp0PseAROy0)
+##### How to create an Event in Godex - Youtube
+[![How to create an Event in Godex](https://img.youtube.com/vi/gp0PseAROy0/1.jpg)](https://www.youtube.com/watch?v=gp0PseAROy0)
 
 # Event
 
