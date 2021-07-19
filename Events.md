@@ -91,4 +91,4 @@ void detect_death(EventEmitter<DeathEvent> &p_death_event_emitter, Query<EntityI
 
 ## Conclusion
 In Godex, the events are emitted by the `EventEmitter` and received by the `EventReceiver`. Those can be used directly by a system, to emit or receive events.
-Thanks to this mechanism is much simpler code event base mechanisms, but still in full ECS style!
+Thanks to this concept, it's much simpler code event base mechanisms, but still in full ECS style!
