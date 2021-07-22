@@ -31,17 +31,21 @@ extends System
 
 func _prepare():
 	with_databag(ECS.SceneTreeDatabag, MUTABLE)
-	with_component(ECS.MyCharacter, IMMUTABLE)
-	with_component(ECS.Movement, IMMUTABLE)
-	with_component(ECS.Health, IMMUTABLE)
 
-func _for_each(scene_tree, character, movement, health):
-	var anim_node = scene_tree.get_node(character.animation_node_path)
-	anim_node.running_direction = movement.direction
-	anim_node.running_speed = movement.speed
+	var query := DynamicQuery.new()
+	query.with_component(ECS.MyCharacter, IMMUTABLE)
+	query.with_component(ECS.Movement, IMMUTABLE)
+	query.with_component(ECS.Health, IMMUTABLE)
+	with_query(query)
 
-	var hud_node = scene_tree.get_node(character.animation_node_path)
-	hud_node.health = health.health
+func _execute(scene_tree, query):
+	while query.next():
+		var anim_node = scene_tree.get_node(query[&"character"].animation_node_path)
+		anim_node.running_direction = query[&"movement"].direction
+		anim_node.running_speed = query[&"movement"].speed
+
+		var hud_node = scene_tree.get_node(query[&"character"].animation_node_path)
+		hud_node.health = query[&"health"].health
 ```
 
 > ⭐ Note, it's safe mutate the `SceneTree` directly from a `System`, because the `System`s that fetch the [SceneTreeDatabag](https://github.com/GodotECS/godex/blob/main/modules/godot/databags/scene_tree_databag.h#L12) are always executed in single thread.
@@ -54,7 +58,6 @@ Within a normal script, we can extract the data from the godex [World](https://g
 Inside the `_process()` function, of the **AnimationPlayer.gd** attached to the `AnimationPlayer` node, we can have the following code:
 ```gdscript
 var query: DynamicQuery = null
-
 
 func _ready():
 	query = DynamicQuery.new()
@@ -72,23 +75,14 @@ func _process(delta: float):
 	# Prepare the query to extract data from the World
 	query.begin(ECS.get_active_world())
 
-	while query.is_not_done():
-		var health_comp = query.get_component(1)
-		var shield_comp = query.get_component(2)
-		var stunned_comp = query.get_component(3)
-		var has_ball_comp = query.get_component(4)
-		var has_weapon_comp = query.get_component(5)
-
-		if stunned_comp != null:
-			# Note Stunned, Animate running.
-			pass
-		else:
-			# Stunned, Animate stunned.
-			pass
-
-		# etc...
-
-		query.next()
+	while query.next():
+		# Do Stuff here
+		# query[&"Player"]
+		# query[&"Health"]
+		# query[&"Shield"]
+		# query[&"Stunned"]
+		# query[&"HasBall"]
+		# query[&"HasWeapon"]
 
 	query.end()
 ```
@@ -127,11 +121,9 @@ func _on_Area3D_body_entered(body):
 			# Fetches a specific entity ID. You can think about it like data_array[entity_id]
 			query.fetch(entity.get_entity_id())
 
-			# Take the component health
-			var health_comp = query.get_component(0)
-
 			# Deal damage to this entity.
-			health_comp.health -= 10;
+			query[0].health -= 10;
+			# Or: query[&"Health"].health -= 10;
 
 		query.end()
 ```
