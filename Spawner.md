@@ -7,10 +7,11 @@ void my_system(Query<EntityID, RedTeam> &p_query, Storage<Winner> *p_winners_sto
 	}
 }
 ```
-However, when you don't know the exact component to add or remove when you write your system, you can use a `Spawner`: this feature is generally used by plugins or modules that have systems that doesn't know the component to insert, until the user defines it at editor time.
+However, when you don't know the exact component to add or remove when you write your system, you can use a `Spawner`: it allows to spawn a specific group of components that the user can specify at editor time. This feature is generally used by plugins or modules with `System`s that doesn't know the component to spawn until the game starts.
 
 # How it works
-Let's imagine the situation where we are creating a plugin that provides a volume where the character walks in. When an entity overlap this volume, a custom `Component` is add on the Entity. The `Component` is unknown when we create the system that detects the overlap. Instead to fetch a specific `Storage`, as shown in the beggining of this article, the system fetches a `Spawner`:
+Let's imagine the situation where we are creating a plugin that provides a volume; When an entity enters this volume a component (defined by the user at editor time) is added. As you can imagine, the `Component` defined by the user, is unknown when we create the `System` that detects the overlap.
+Instead to fetch a specific `Storage`, as shown in the beginning of this article, the system fetches a `Spawner`:
 
 ```C++
 void spawner_example(OverlapSettings* p_settings, Spawner<OverlapEventSpawner> &p_spawner) {
@@ -20,9 +21,9 @@ void spawner_example(OverlapSettings* p_settings, Spawner<OverlapEventSpawner> &
 	p_spawner.insert_dynamic(p_settings->component_to_spawn, entity_id, p_settings->component_data);
 }
 ```
-The user can assign any `Component` to a `Spawner`, at editor time: for example we could add the `DamageComponent` to the `OverlapEventSpawner` and so spawn such component in the above `System`.
+The user can assign any `Component` to the `Spawner` `OverlapSettings`, at editor time: for example we could add the `DamageComponent` to the `OverlapEventSpawner` so to allow the above `System` to spawn such component.
 
-The alternative to this approach is to fetch the `World` databag, where we would fetch the storage:
+The alternative to this approach is to fetch the `Storage` from the `World` `Databag`:
 ```C++
 void bad_system(OverlapSettings* p_settings, World* p_world) {
 	// Detect the overlap here an assign `entity_id`
@@ -32,9 +33,9 @@ void bad_system(OverlapSettings* p_settings, World* p_world) {
 	storage->insert_dynamic(entity_id, p_settings->component_data);
 }
 ```
-However, the above approach works just fine, but it's sub-optimal since the `System` will run in single thread: since it's fetching the entire world.
+The above approach works just fine, but it's sub-optimal since the `System` will run in single thread: since it's fetching the entire `World`.
 
-When you need to add components that you know only at runtime, use the `Spawner` is much better option.
+When you need to add components that you know only at runtime, use the `Spawner` is a much better option.
 
 > 💡 The `Spawner` can only add a specific set of [components](https://github.com/GodotECS/godex/wiki/Glossary#Component): this allows Godex to correctly organize the multi-threaded pipeline dispatching. 
 
