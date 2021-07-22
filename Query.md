@@ -45,13 +45,17 @@ extends System
 
 func _prepare():
 	with_databag(ECS.FrameTime, IMMUTABLE)
-	with_component(ECS.TransformComponent, MUTABLE)
-	with_component(ECS.Velocity_gd, IMMUTABLE)
 
-func _for_each(frame_time, transform, velocity):
-	transform.transform.basis = transform.transform.basis.rotated(
-		velocity.velocity.normalized(),
-		velocity.velocity.length() * frame_time.delta)
+	var query := DynamicQuery.new()
+	query.with_component(ECS.TransformComponent, MUTABLE)
+	query.with_component(ECS.Velocity_gd, IMMUTABLE)
+	with_query(query)
+
+func _execute(frame_time, query):
+	while query.next():
+		query[&"transform"].basis = query[&"transform"].basis.rotated(
+			query[&"velocity"].velocity.normalized(),
+			query[&"velocity"].velocity.length() * frame_time.delta)
 ```
 Or in C++
 ```c++
@@ -62,7 +66,7 @@ void velocity_system(const FrameTime* p_frame_time, Query<TransformComponent, Ve
 }
 ```
 
-Both `System`s are fetching the data using a `Query` (the GDScript system is creating the `DynamicQuery` for you, when you specify the component inside the function `_prepare`).
+Both `System`s are fetching the data using a `Query`, or `DynamicQuery` for GDScript.
 
 ## What a Query does.
 Just before the `System` is executed, the query takes the entire storage _Transform_ and _Velocity_, which are the one it uses.
@@ -140,9 +144,11 @@ This filter, instead of exclude the Entity when not satisfied (like `Not` does) 
 
 ```GDscript
 func _prepare():
-	with_component(ECS.Pawn, IMMUTABLE)
-	with_component(ECS.Alive, IMMUTABLE)
-	maybe_component(ECS.White, IMMUTABLE)
+	var query := DynamicQuery.new()
+	query.with_component(ECS.Pawn, IMMUTABLE)
+	query.with_component(ECS.Alive, IMMUTABLE)
+	query.maybe_component(ECS.White, IMMUTABLE)
+	with_query(query)
 ```
 ```c++
 Query<Pawn, Alive, Maybe<White>> query;
@@ -171,8 +177,10 @@ Query<Pawn, Alive, Maybe<White>> query;
 This filter is useful when you want to fetch the `Entities` if the marked components changed. For example, if you want to take all the pieces that moved in that specific frame you can use it like follow:
 ```GDscript
 func _prepare():
-	with_component(ECS.Piece, IMMUTABLE)
-	changed_component(ECS.TransformComponent, IMMUTABLE)
+	var query := DynamicQuery.new()
+	query.with_component(ECS.Piece, IMMUTABLE)
+	query.changed_component(ECS.TransformComponent, IMMUTABLE)
+	with_query(query)
 ```
 ```c++
 Query<Piece, Changed<TransformComponent>> query;
@@ -285,11 +293,14 @@ for(auto [name, team] : query ){
 Sometimes, it's useful to know the `EntityID` you are fetching; You can extract this information in this way:
 ```GDScript
 func _prepare():
-	with_component(ECS.Piece, IMMUTABLE)
-	with_component(ECS.Knight, IMMUTABLE)
+	var query := DynamicQuery.new()
+	query.with_component(ECS.Piece, IMMUTABLE)
+	query.with_component(ECS.Knight, IMMUTABLE)
+	with_query(query)
 
-func _for_each(piece, knight, alive):
-	var entity = get_current_entity() # <--- Note
+func _execute(query):
+	while query.next():
+		var entity = query.get_current_entity() # <--- Note
 ```
 ```cpp
 Query<EntityID, Piece, Knight> query;
@@ -309,12 +320,13 @@ The above query, returns the `EntityID` so you can perform operations like `add`
 ### Count the entities of this `Query`.
 To count the `Entities`, is possible to use the function `.count()`: this function fetches the storage and return the count of the `Entities`.
 ```GDScript
-var query = DynamicQuery()
-query.with(ECS.Piece, IMMUTABLE)
+var query := DynamicQuery()
+query.begin(world) # This is not needed if the query is used in a system
+query.with_component(ECS.Piece, IMMUTABLE)
 query.count()
 ```
 ```cpp
-Query<Piece> query;
+Query<Piece> query(world);
 query.count();
 ```
 
@@ -324,11 +336,14 @@ There are components that can have a __Local__ value and a __Global__ value; for
 It's possible to fetch the information of a specific space just by specifying it.
 ```GDScript
 func _prepare():
-	set_space(ECS.GLOBAL)
-	with_component(ECS.TransformComponent, IMMUTABLE)
+	var query := DynamicQuery.new()
+	query.with_component(ECS.TransformComponent, IMMUTABLE)
+	with_query(query)
 
-func _for_each(transform):
-	pass
+func _for_each(query):
+	query.set_space(ECS.GLOBAL)
+	while query.next():
+		pass
 ```
 ```cpp
 Query<TransformComponent> query;
@@ -343,19 +358,20 @@ Iterate it's useful, however it's not the only way to fetch the `Entity` informa
 In these case we can use the following syntax:
 ```GDScript
 var entity_id = 1
-
 var query = DynamicQuery()
+query.begin(world) # This is not needed if the query is used in a system
+
 query.with(ECS.Transform, IMMUTABLE)
 
 if query.has(entity_id):
     query.fetch(entity_id)
 
-    var entity_1_transform = query.get_component(0)
+    var entity_1_transform = query[&"transform"]
 ```
 ```c++
 EntityID entity_id(1);
 
-Query<Transform> query;
+Query<Transform> query(world);
 if( query.has(entity_id) ) {
     auto [entity_1_transform] = query[entity_id];
 }
