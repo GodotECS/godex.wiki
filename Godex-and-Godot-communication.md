@@ -122,8 +122,7 @@ func _on_Area3D_body_entered(body):
 			query.fetch(entity.get_entity_id())
 
 			# Deal damage to this entity.
-			query[0].health -= 10;
-			# Or: query[&"Health"].health -= 10;
+			query[0].health -= 10; #    same as --> query[&"Health"].health -= 10;
 
 		query.end()
 ```
