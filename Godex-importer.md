@@ -71,8 +71,11 @@ func convert_to_godex(node, godex_node, root):
 
 ----
 
-# If you want to convert only `RigidBody3D` to godex, you can use this instead:
-```
+# Convert just `RigidBody3D`
+
+If you want to convert only `RigidBody3D` to godex, you can use this instead:
+
+```GDScript
 # License MIT
 
 @tool
@@ -84,27 +87,8 @@ var materials: Dictionary = {}
 
 func _post_import(scene):
 	## Process the scene
-	apply_global_material(scene)
-
 	var godex_version = convert_scene_to_godex(scene)
 	return godex_version
-
-
-func apply_global_material(node):
-	if node == null:
-		return
-
-	if node is MeshInstance3D:
-		for i in range(node.mesh.get_surface_count()):
-			# Extract the material name
-			var material_name = node.mesh.get("surface_" + str(i + 1) + "/name")
-			var mat = search_material(material_name)
-			if mat != null:
-				node.mesh.surface_set_material(i, mat)
-				print("Global material set for: ", material_name, " ", mat)
-
-	for child in node.get_children():
-		apply_global_material(child)
 
 
 func convert_scene_to_godex(scene_root):
@@ -179,50 +163,4 @@ func convert_to_godex(node, godex_node, root):
 				
 				# Shape found, nothing more to search
 				break
-
-
-# -------------------------------------------------------------------- Utilities
-
-
-func search_material(material_name, base_dir = "res://materials") -> Material:
-	if materials.has(material_name):
-		return materials[material_name]
-
-	return _search_material(material_name)
-
-
-func _search_material(material_name, base_dir = "res://materials") -> Material:
-	var dir = Directory.new()
-	if dir.open(base_dir) == OK:
-
-		# Search the file inside this directory
-		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		while file_name != "":
-			if dir.current_is_dir() == false:
-				if file_name == material_name + ".tres" or file_name == material_name + ".material":
-					var mat: Material = load(base_dir + "/" + file_name)
-					if mat != null:
-						# This material is valid, cache it since it's likely it's reused.
-						materials[material_name] = mat
-						print("Material found: ", material_name, " in path: ", base_dir + "/" + file_name)
-						return mat
-					else:
-						print("IMPORT ERROR: The material ", material_name, " is found, bu it's not valid material.")
-			file_name = dir.get_next()
-		dir.list_dir_end()
-
-		# Search inside sub dirs now
-		dir.list_dir_begin()
-		file_name = dir.get_next()
-		while file_name != "":
-			if dir.current_is_dir() and file_name != "." and file_name != "..":
-				var mat = _search_material(material_name, base_dir + "/" + file_name)
-				if mat != null:
-					return mat
-			file_name = dir.get_next()
-		dir.list_dir_end()
-
-	# Nothing found
-	return null
 ```
