@@ -47,6 +47,9 @@ func convert_to_godex(node, godex_node, root):
 		var gchild = null
 		if child is Node2D:
 			gchild = Entity2D.new()
+		elif child is CollisionShape3D:
+			# The shapes are converted when the StaticBody3D is detected, nothing more to do at this point
+			continue
 		else:
 			gchild = Entity3D.new()
 
@@ -67,6 +70,33 @@ func convert_to_godex(node, godex_node, root):
 		if node is MeshInstance3D:
 			# Set the mesh
 			godex_node.add_component("MeshComponent", {"mesh": node.mesh})
+		elif node is StaticBody3D:
+			godex_node.add_component("BtRigidBody", {"body_mode": "Static"})
+
+			# Search the CollisionShape from the child and add the shape component accordingly.
+			for i in range(node.get_child_count()):
+				var c = node.get_child(i)
+				if c is CollisionShape3D:
+					if c.shape is BoxShape3D:
+						var shared_res := SharedComponentResource.new()
+						shared_res.init("BtBox")
+						shared_res.set("half_extents", c.shape.size * 0.5)
+						godex_node.add_component("BtBox", {"resource": shared_res})
+					elif c.shape is ConvexPolygonShape3D:
+						var shared_res := SharedComponentResource.new()
+						shared_res.init("BtConvex")
+						shared_res.set("points", c.shape.points)
+						godex_node.add_component("BtConvex", {"resource": shared_res})
+					elif c.shape is ConcavePolygonShape3D:
+						var shared_res := SharedComponentResource.new()
+						shared_res.init("BtTrimesh")
+						shared_res.set("faces", c.shape.get_faces())
+						godex_node.add_component("BtTrimesh", {"resource": shared_res})
+					else:
+						print("[ERROR][GodexImporter] This shape type is not supported: " + c.shape.get_class())
+				
+					# Shape found, nothing more to search
+					break
 ```
 
 ----
@@ -76,7 +106,7 @@ func convert_to_godex(node, godex_node, root):
 If you want to convert only `RigidBody3D` to godex, you can use this instead:
 
 ```GDScript
-# License MIT
+## License MIT
 
 @tool
 extends EditorScenePostImport
@@ -159,7 +189,7 @@ func convert_to_godex(node, godex_node, root):
 					shared_res.set("faces", c.shape.get_faces())
 					godex_node.add_component("BtTrimesh", {"resource": shared_res})
 				else:
-					print("[ERROR][GodexImporter] This shape type is not suppoerted: " + c.shape.get_class())
+					print("[ERROR][GodexImporter] This shape type is not supported: " + c.shape.get_class())
 				
 				# Shape found, nothing more to search
 				break
