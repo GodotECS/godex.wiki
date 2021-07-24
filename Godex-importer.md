@@ -71,7 +71,7 @@ func convert_to_godex(node, godex_node, root):
 			# Set the mesh
 			godex_node.add_component("MeshComponent", {"mesh": node.mesh})
 		elif node is StaticBody3D:
-			godex_node.add_component("BtRigidBody", {"body_mode": "Static"})
+			godex_node.add_component("BtRigidBody", {"body_mode": 3}) # 3 is Static mode
 
 			# Search the CollisionShape from the child and add the shape component accordingly.
 			for i in range(node.get_child_count()):
@@ -161,13 +161,18 @@ func convert_to_godex(node, godex_node, root):
 	# Now convert this node to godex
 	# Set the name
 	godex_node.name = node.name
+
+	if not (godex_node is Entity3D or godex_node is Entity2D):
+		# This is not a godex node, nothing more to do here.
+		return
+
 	# Add the child, so the Hierarchy transformation is resolved
 	godex_node.add_component("Child")
 
 	if node is StaticBody3D:
 		# Set transform
 		godex_node.add_component("TransformComponent", {"transform": node.get_transform()})
-		godex_node.add_component("BtRigidBody", {"body_mode": "Static"})
+		godex_node.add_component("BtRigidBody", {"body_mode": 3}) # 3 is Static mode
 
 		# Search the CollisionShape from the child and add the shape component accordingly.
 		for i in range(node.get_child_count()):
