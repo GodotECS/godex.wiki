@@ -53,9 +53,9 @@ func _prepare():
 
 func _execute(frame_time, query):
 	while query.next():
-		query[&"transform"].basis = query[&"transform"].basis.rotated(
-			query[&"velocity"].velocity.normalized(),
-			query[&"velocity"].velocity.length() * frame_time.delta)
+		query[&"TransformComponent"].basis = query[&"TransformComponent"].basis.rotated(
+			query[&"Velocity_gd"].velocity.normalized(),
+			query[&"Velocity_gd"].velocity.length() * frame_time.delta)
 ```
 Or in C++
 ```c++
