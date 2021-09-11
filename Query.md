@@ -294,7 +294,7 @@ for(auto [name, team] : query ){
 This filter is useful when you want to create a component for the entities that match the query.
 
 Let's suppose you have a `Car` component, and you want that by default the entities with such component have also the `FuelTank` component.
-Instead of letting the user to manually add it, you can use the `Create` filter: godex will create and add the component if doesn't exist.
+Instead of letting the user to manually add it, you can use the `Create` filter: godex will create and add the component if it doesn't exist.
 
 ```c++
 void move_car(Query<Car, Create<FuelTank>> &p_query) {
@@ -306,7 +306,7 @@ void move_car(Query<Car, Create<FuelTank>> &p_query) {
 }
 ```
 
-This filter is an ergonomic improvements, the user can just add the `Car` component and not know about `FuelTank` at all.
+This filter is an ergonomic improvement, the user can just add the `Car` component and not know about `FuelTank` at all.
 
 
 ## Other features
