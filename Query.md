@@ -13,6 +13,7 @@ One of the main concept of ECS is to organize the data inside the [Storage](http
   - [Batch filter](https://github.com/GodotECS/godex/wiki/Query#batch)
   - [Any filter](https://github.com/GodotECS/godex/wiki/Query#any)
   - [Join filter](https://github.com/GodotECS/godex/wiki/Query#join)
+  - [Create filter](https://github.com/GodotECS/godex/wiki/Query#create)
 - [Other features](https://github.com/GodotECS/godex/wiki/Query#other-features)
   - [Count the entities of this Query](https://github.com/GodotECS/godex/wiki/Query#count-the-entities-of-this-query)
   - [Global and Local space](https://github.com/GodotECS/godex/wiki/Query#global-and-local-space)
@@ -287,6 +288,26 @@ for(auto [name, team] : query ){
 > 💡 Note, This filter can be nested with other filters too:
 > - `Query<Join<Changed<const TagA>, Changed<TagB>>>`: Take the _TagA_ **OR** the _TabB_ if one of those changed.
 > - `Query<Person, Any<Hat, T-shirt, Join<BlackShoes, Whiteshoes>>>`: Take the _Person_ if it wear an _Hat_ or a _T-Shirt-_ or _BlackShoes_ or _Whiteshoes_.
+
+
+### Create
+This filter is useful when you want to create a component for the entities that match the query.
+
+Let's suppose you have a `Car` component, and you want that by default the entities with such component have also the `FuelTank` component.
+Instead of letting the user to manually add it, you can use the `Create` filter: godex will create and add the component if doesn't exist.
+
+```c++
+void move_car(Query<Car, Create<FuelTank>> &p_query) {
+	for(auto [car, fuel_tank] : p_query) {
+		if(fuel_tank.fuel_level > 0.0) {
+			// Move the car
+		}
+	}
+}
+```
+
+This filter is an ergonomic improvements, the user can just add the `Car` component and not know about `FuelTank` at all.
+
 
 ## Other features
 ### Fetch the `EntityID`
