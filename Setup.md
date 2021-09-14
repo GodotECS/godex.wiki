@@ -35,21 +35,29 @@ git apply ../godex/patches/add_custom_iterator.patch --reject --ignore-space-cha
 At this point everything is ready to be compiled using `scons` ([here more additional info about how to compile Godot](https://docs.godotengine.org/en/latest/development/compiling/)), Keep in mind that first-time compilation takes around 15 ~ 20 minutes!
 <details>
   <summary>Linux</summary>
-  ```
+
+```
 scons -j$(nproc) platform=linuxbsd target=release_debug custom_modules="../godex"
-  ```
+```
+
 </details>
+
 <details>
   <summary>Windows</summary>
+
   ```
 scons platform=windows target=release_debug custom_modules="../godex"
   ```
+
 </details>
+
 <details>
   <summary>MacOS</summary>
+
   ```
 scons platform=osx target=release_debug custom_modules="../godex"
   ```
+
 </details>
 
 # 4. You're done!
