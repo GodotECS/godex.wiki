@@ -4,17 +4,21 @@ Godex is a cross-platform static module for Godot; this module can be compiled w
 
 <details>
   <summary>SSH</summary>
+
   ```
 git clone git@github.com:GodotECS/godex.git
 git clone git@github.com:godotengine/godot.git
   ```
+
 </details>
 <details>
   <summary>HTTPS</summary>
+
   ```
 git clone https://github.com/GodotECS/godex.git
 git clone https://github.com/godotengine/godot.git
   ```
+
 </details>
 
 > ⭐ **Note:** As you would be cloning the latest version of Godot on its `master` branch, please open an issue if it doesn't compile. The last tested, working version of Godex-compatible Godot is specified in the [README.md](https://github.com/GodotECS/godex#the-tested-godot-version), just in case.
